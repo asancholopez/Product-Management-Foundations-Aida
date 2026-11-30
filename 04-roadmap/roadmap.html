@@ -86,7 +86,7 @@
   <div class="lanes">
     <section class="lane" data-lane="Now" aria-labelledby="h-now">
       <h2 id="h-now">Now</h2>
-      <p class="hint">This 4-week pilot · one major project v1 + one quick win</p>
+      <p class="hint">This 4-week pilot · one major project v1 (quick-win slot intentionally empty)</p>
       <div class="cards"></div>
     </section>
     <section class="lane" data-lane="Next" aria-labelledby="h-next">
@@ -116,23 +116,18 @@ const items = [
     metric:PRIMARY + " (both legs, directly). Guardrail watch: audit pass rate on pre-filled records.",
     ships:"Single-screen compliance close-out replacing the 3 extra screens; cost and invoice fields pre-filled from the delivery record and editable; feature-flagged for the 3 pilot accounts; instrumented for completion % and step time.",
     done:"Live for all drivers in the 3 pilot accounts by end of week 2. Done at the week-4 readout: completion %, median step time, and a CS-lead audit spot-check against the finance Google Sheet." },
-  { id:"B6a", feature:"Compliance-incomplete nudge (Driver Alerts v1)", value:4, effort:2, quadrant:"Quick Win", bucket:"20 Adjacent", lane:"Now",
-    rationale:"Catches deliveries closed without compliance at the moment of close-out, moving completion % directly.",
-    metric:"Primary: in-app compliance completion % (recovers skipped records). Guardrail watch: Dispatch Board task time ≤ +5%.",
-    ships:"Push alert when a driver closes a delivery with compliance incomplete, deep-linking into the B1a screen. Compliance flags only; route-change alerts deferred to B6c.",
-    done:"Firing in the 3 pilot accounts by end of week 3. Done when the week-4 readout reports alert → completed-compliance conversion and shows no Dispatch Board task-time regression." },
-  { id:"B1", feature:"Compliance Checklist full rollout", value:5, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Next",
-    rationale:"Scale only if the pilot clears ≥60% completion and ≤5 min with audit pass rate held.",
+  { id:"B1", feature:"Compliance Checklist full rollout + compliance nudge (absorbs B6)", value:5, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Next",
+    rationale:"Scale only if the pilot clears ≥60% completion and ≤5 min with audit pass rate held; the folded-in nudge recovers deliveries closed without compliance.",
     metric:PRIMARY + " across all accounts.",
-    scope:"Extend B1a to all accounts behind the pilot go/no-go thresholds." },
+    scope:"Extend B1a to all accounts behind the pilot go/no-go thresholds, shipping the compliance-incomplete push nudge (formerly B6) in the same release." },
   { id:"B1b", feature:"Smart pre-fill expansion", value:4, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Next",
     rationale:"Closes the gap from ~5 min toward the 3.0-min benchmark once v1 proves drivers trust pre-filled values.",
     metric:"Primary: compliance step time ≤5 min → toward 3.0-min benchmark. Guardrail: audit pass rate.",
     scope:"Auto-derive the remaining compliance fields from route and invoice data." },
-  { id:"B6", feature:"Compliance nudge rollout", value:4, effort:2, quadrant:"Quick Win", bucket:"20 Adjacent", lane:"Next",
-    rationale:"Scoped quick win: roll out the nudge with B1 once pilot open→complete rate is known.",
-    metric:"Primary: in-app compliance completion % across all accounts.",
-    scope:"Ship the B6a alert to all accounts alongside B1, tuned on pilot conversion data." },
+  { id:"B6a", feature:"Compliance-incomplete nudge", value:4, effort:2, quadrant:"Quick Win", bucket:"20 Adjacent", lane:"Later",
+    rationale:"Deferred by product decision to keep the pilot focused on B1a alone; still the only Quick Win that moves completion %. If B1 ships the folded-in nudge, retire this item.",
+    metric:"Primary: in-app compliance completion % (recovers skipped records). Guardrail watch: Dispatch Board task time ≤ +5%.",
+    outcome:"Drivers who close a delivery with compliance incomplete are prompted to finish it in-app at the moment of close-out.", source:"Drivers (original B6 Driver Alert Notifications request)" },
   { id:"B6c", feature:"Route-change alerts", value:3, effort:2, quadrant:"Fill-In", bucket:"20 Adjacent", lane:"Later",
     rationale:"Useful to drivers but does not move compliance completion or time.",
     metric:"No direct link to the primary metric.",
@@ -211,7 +206,7 @@ function render() {
   document.getElementById("mix").innerHTML =
     `<strong>Now lane mix (70 / 20 / 10): ${pct(count("70"),totC)}% Core / ${pct(count("20"),totC)}% Adjacent / ${pct(count("10"),totC)}% Explore by item count; ` +
     `${pct(eff("70"),totE)} / ${pct(eff("20"),totE)} / ${pct(eff("10"),totE)} weighted by effort.</strong> ` +
-    `<span>0% Explore is deliberate: no Explore item reached Value 4, so none qualifies for the second Now slot.</span>`;
+    `<span>Quick-win slot intentionally empty: B6a moved to Later by product decision, and no other Quick Win moves the primary metric. 0% Explore: no Explore item reached Value 4.</span>`;
 }
 
 const root = document.documentElement, toggle = document.getElementById("themeToggle");

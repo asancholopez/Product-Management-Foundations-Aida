@@ -13,10 +13,9 @@ _RouteLogic Velocity · Persona: dispatch drivers · Primary metric: % of closed
 | ID | Feature | Value (1–5) | Effort (1–5) | Quadrant | Bucket | Lane | Rationale |
 |---|---|---|---|---|---|---|---|
 | B1a | One-Click Compliance Checklist v1 (single screen, pre-filled cost/invoice fields, 3 pilot accounts) | 5 | 4 | Major Project | 70 Core | Now | Directly removes the 3-extra-screens friction that drops completion 71% → 48%; the hypothesis itself. |
-| B1 | One-Click Compliance Checklist, full rollout (all accounts) | 5 | 4 | Major Project | 70 Core | Next | Scale only if pilot clears ≥60% completion and ≤5 min with audit pass rate held. |
+| B1 | One-Click Compliance Checklist, full rollout (all accounts) + compliance-incomplete nudge (absorbs B6) | 5 | 4 | Major Project | 70 Core | Next | Scale only if pilot clears ≥60% completion and ≤5 min with audit pass rate held; the folded-in nudge recovers deliveries closed without compliance. |
 | B1b | Smart pre-fill expansion (auto-derive remaining compliance fields from route/invoice data) | 4 | 4 | Major Project | 70 Core | Next | Closes the gap from ~5 min toward the 3.0-min benchmark once v1 proves drivers trust pre-filled values. |
-| B6a | Driver Alert Notifications v1: compliance-incomplete nudge (push deep-link into B1a screen) | 4 | 2 | Quick Win | 20 Adjacent | Now | Catches deliveries closed without compliance at the moment of close-out, moving completion % directly. |
-| B6 | Driver Alert Notifications, compliance nudge to all accounts | 4 | 2 | Quick Win | 20 Adjacent | Next | Scoped quick win: roll out the nudge with B1 once pilot open→complete rate is known. |
+| B6a | Driver Alert Notifications v1: compliance-incomplete nudge (push deep-link into B1a screen) | 4 | 2 | Quick Win | 20 Adjacent | Later | Deferred by product decision to keep the pilot focused on B1a alone; still the only Quick Win that moves completion %. |
 | B6c | Driver Alert Notifications: route-change alerts | 3 | 2 | Fill-In | 20 Adjacent | Later | Useful to drivers but does not move compliance completion or time. |
 | B9 | Compliance Audit Trail Export | 3 | 2 | Fill-In | 20 Adjacent | Later | Supports the audit guardrail, but serves auditors/finance, not the driver close-out metric. |
 | B10 | In-App Coordinator Training | 2 | 2 | Fill-In | 20 Adjacent | Later | Wrong persona (coordinators, not drivers); no link to compliance completion. |
@@ -31,23 +30,20 @@ _Quadrant rule: Value 4–5 = high; Effort 1–2 = low. Quick Win = high value /
 
 ### Now
 
-_Capacity: 2 eng + 1 designer + 1 CS lead, 4-week pilot on 3 accounts. One major project v1 + one quick win that moves the primary metric._
+_Capacity: 2 eng + 1 designer + 1 CS lead, 4-week pilot on 3 accounts. One major project v1 + one quick win that moves the primary metric. **The quick-win slot is intentionally empty:** B6a was moved to Later by product decision, and no other Quick Win in the backlog moves the primary metric, so the full team capacity goes to B1a._
 
 - **B1a · One-Click Compliance Checklist v1 (Major Project, 70 Core)**
   - **What ships:** a single-screen compliance close-out that replaces the 3 extra screens, with cost and invoice fields pre-filled from the delivery record and editable by the driver; behind a feature flag for the 3 pilot accounts; instrumented for completion % and step time.
   - **When it is done:** live for all drivers in the 3 pilot accounts by end of week 2 (design week 1, build weeks 1–2); pilot readout at end of week 4 showing completion %, median step time, and a CS-lead audit spot-check of pilot records against the finance Google Sheet.
-- **B6a · Compliance-incomplete nudge (Quick Win, 20 Adjacent)**
-  - **What ships:** a push alert sent when a driver closes a delivery with compliance incomplete, deep-linking straight into the B1a screen; compliance flags only (route-change alerts deferred to B6c).
-  - **When it is done:** firing in the 3 pilot accounts by end of week 3; done when the week-4 readout reports alert → completed-compliance conversion and confirms no measurable increase in Dispatch Board task time (guardrail ≤ +5%).
 
 ### Next
 
-- **B1 · Compliance Checklist full rollout:** extend B1a to all accounts if the pilot clears ≥60% completion and ≤5 min with audit pass rate held.
+- **B1 · Compliance Checklist full rollout (absorbs B6):** extend B1a to all accounts if the pilot clears ≥60% completion and ≤5 min with audit pass rate held, shipping the compliance-incomplete push nudge in the same release.
 - **B1b · Smart pre-fill expansion:** auto-derive the remaining compliance fields from route and invoice data to push step time toward the 3.0-min benchmark.
-- **B6 · Compliance nudge rollout:** ship the B6a alert to all accounts alongside B1, tuned on pilot conversion data.
 
 ### Later
 
+- **B6a · Compliance-incomplete nudge** — Outcome: drivers who close a delivery with compliance incomplete are prompted to finish it in-app at the moment of close-out. Request source: drivers (original B6 Driver Alert Notifications request). Note: B1 now ships this nudge in Next; if it does, retire B6a.
 - **B6c · Route-change alerts** — Outcome: drivers learn about route changes without checking the Dispatch Board. Request source: drivers (original B6 backlog request).
 - **B9 · Compliance Audit Trail Export** — Outcome: compliance and finance teams produce regulator-ready audit evidence in one click. Request source: customer compliance/finance teams.
 - **B10 · In-App Coordinator Training** — Outcome: new coordinators reach proficiency without CS hand-holding. Request source: CS / onboarding team.
@@ -66,7 +62,7 @@ _Capacity: 2 eng + 1 designer + 1 CS lead, 4-week pilot on 3 accounts. One major
 
 ### Now lane mix (70 / 20 / 10)
 
-**Now lane mix: 50% Core / 50% Adjacent / 0% Explore by item count (B1a = Core, B6a = Adjacent). Weighted by effort (B1a 4, B6a 2): ~67% Core / ~33% Adjacent / 0% Explore.** The 0% Explore is deliberate: no Explore item reached Value 4, so none qualifies for the second Now slot under the lane rules.
+**Now lane mix: 100% Core / 0% Adjacent / 0% Explore (B1a = Core, the only Now item).** 0% Adjacent reflects moving B6a to Later; 0% Explore is because no Explore item reached Value 4, so none qualifies for the second Now slot.
 
 ## PRD snippets
 
