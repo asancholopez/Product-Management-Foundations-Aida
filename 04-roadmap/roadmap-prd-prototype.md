@@ -18,9 +18,9 @@ _RouteLogic Velocity · Persona: dispatch drivers · Primary metric: % of closed
 | B6a | Driver Alert Notifications v1: compliance-incomplete nudge (push deep-link into B1a screen) | 4 | 2 | Quick Win | 20 Adjacent | Now | Catches deliveries closed without compliance at the moment of close-out, moving completion % directly. |
 | B6 | Driver Alert Notifications, compliance nudge to all accounts | 4 | 2 | Quick Win | 20 Adjacent | Next | Scoped quick win: roll out the nudge with B1 once pilot open→complete rate is known. |
 | B6c | Driver Alert Notifications: route-change alerts | 3 | 2 | Fill-In | 20 Adjacent | Later | Useful to drivers but does not move compliance completion or time. |
-| B5 | Step Progress Indicator | 3 | 1 | Fill-In | 70 Core | Later | Cheap polish; B1a collapses the flow to one screen, so a progress bar has little left to guide. |
 | B9 | Compliance Audit Trail Export | 3 | 2 | Fill-In | 20 Adjacent | Later | Supports the audit guardrail, but serves auditors/finance, not the driver close-out metric. |
 | B10 | In-App Coordinator Training | 2 | 2 | Fill-In | 20 Adjacent | Later | Wrong persona (coordinators, not drivers); no link to compliance completion. |
+| B5 | Step Progress Indicator | 3 | 1 | Fill-In | 70 Core | Cut | B1a collapses the compliance flow to one screen, so a progress bar has nothing left to guide. |
 | B2 | Smart Daily Report Auto-Fill | 3 | 4 | Time Sinker | 10 Explore | Cut | Daily report is not the moment of misery; AI-generated records add audit-accuracy risk to the guardrail. |
 | B3 | Shift Handoff Wizard | 3 | 3 | Time Sinker | 70 Core | Cut | Saves 6.8 min/day but on handoff, not compliance; would split a 2-engineer team. |
 | B4 | Mobile-First Coordinator Dashboard | 2 | 5 | Time Sinker | 20 Adjacent | Cut | Coordinator persona and a full platform rebuild; exceeds the 4-week pilot many times over. |
@@ -49,7 +49,6 @@ _Capacity: 2 eng + 1 designer + 1 CS lead, 4-week pilot on 3 accounts. One major
 ### Later
 
 - **B6c · Route-change alerts** — Outcome: drivers learn about route changes without checking the Dispatch Board. Request source: drivers (original B6 backlog request).
-- **B5 · Step Progress Indicator** — Outcome: drivers always know where they are in multi-step dispatch flows. Request source: UX/design backlog.
 - **B9 · Compliance Audit Trail Export** — Outcome: compliance and finance teams produce regulator-ready audit evidence in one click. Request source: customer compliance/finance teams.
 - **B10 · In-App Coordinator Training** — Outcome: new coordinators reach proficiency without CS hand-holding. Request source: CS / onboarding team.
 - **10% Explore bets:** none earned a slot. Both Explore candidates (B2, B7) scored Value 2–3 and are cut below; the next Explore bet should come from pilot learnings (e.g., AI-assisted pre-fill inside B1b) rather than from the current backlog.
@@ -58,6 +57,7 @@ _Capacity: 2 eng + 1 designer + 1 CS lead, 4-week pilot on 3 accounts. One major
 
 | ID | Feature | Reason |
 |---|---|---|
+| B5 | Step Progress Indicator | Fill-In, cut by product decision: B1a collapses the compliance flow to a single screen, so a progress indicator guides nothing on the metric path, and touching the dispatch workflow risks the Dispatch Board task-time guardrail. |
 | B2 | Smart Daily Report Auto-Fill | Time Sinker: reporting is not the driver's moment of misery, and AI-written records put the audit-accuracy guardrail at risk with no baseline to detect it. |
 | B3 | Shift Handoff Wizard | Time Sinker: real time savings (6.8 min/day) but on handoff, not compliance; building it would split a 2-engineer team away from B1a. |
 | B4 | Mobile-First Coordinator Dashboard | Time Sinker: wrong persona (coordinators) and Effort 5, a rebuild that cannot fit a 4-week pilot. |

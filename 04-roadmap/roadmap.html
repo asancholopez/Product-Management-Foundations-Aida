@@ -102,7 +102,7 @@
   </div>
   <section class="lane cut" data-lane="Cut" aria-labelledby="h-cut">
     <h2 id="h-cut">Cut List</h2>
-    <p class="hint">Time Sinkers we are saying no to this quarter</p>
+    <p class="hint">Time Sinkers and anything else we are saying no to this quarter</p>
     <div class="cards"></div>
   </section>
 </main>
@@ -137,10 +137,6 @@ const items = [
     rationale:"Useful to drivers but does not move compliance completion or time.",
     metric:"No direct link to the primary metric.",
     outcome:"Drivers learn about route changes without checking the Dispatch Board.", source:"Drivers (original B6 backlog request)" },
-  { id:"B5", feature:"Step Progress Indicator", value:3, effort:1, quadrant:"Fill-In", bucket:"70 Core", lane:"Later",
-    rationale:"Cheap polish; B1a collapses the flow to one screen, so a progress bar has little left to guide.",
-    metric:"Weak link to step time; superseded by B1a.",
-    outcome:"Drivers always know where they are in multi-step dispatch flows.", source:"UX / design backlog" },
   { id:"B9", feature:"Compliance Audit Trail Export", value:3, effort:2, quadrant:"Fill-In", bucket:"20 Adjacent", lane:"Later",
     rationale:"Supports the audit guardrail, but serves auditors/finance, not the driver close-out metric.",
     metric:"Guardrail support (audit pass rate); no primary-metric movement.",
@@ -149,6 +145,9 @@ const items = [
     rationale:"Wrong persona (coordinators, not drivers); no link to compliance completion.",
     metric:"No link to the primary metric.",
     outcome:"New coordinators reach proficiency without CS hand-holding.", source:"CS / onboarding team" },
+  { id:"B5", feature:"Step Progress Indicator", value:3, effort:1, quadrant:"Fill-In", bucket:"70 Core", lane:"Cut",
+    rationale:"Fill-In, cut by product decision: B1a collapses the compliance flow to a single screen, so a progress indicator guides nothing on the metric path, and touching the dispatch workflow risks the Dispatch Board task-time guardrail.",
+    metric:"Superseded by B1a; no primary-metric movement. Guardrail risk: Dispatch Board task time." },
   { id:"B2", feature:"Smart Daily Report Auto-Fill", value:3, effort:4, quadrant:"Time Sinker", bucket:"10 Explore", lane:"Cut",
     rationale:"Reporting is not the driver's moment of misery; AI-written records put the audit-accuracy guardrail at risk with no baseline to detect it.",
     metric:"Risk to guardrail (audit pass rate); no primary-metric movement." },
