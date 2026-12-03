@@ -9,7 +9,7 @@
 ## Pre-work · Hypothesis check
 - **Role , who you are solving for (from M2):** Frontline fleet users - drivers
 - **Goal , what this user is ultimately trying to achieve:** Close out all of today's deliveries quickly and accurately so I can end my shift. on time.
-- **Friction / moment of misery , the specific pain blocking their goal:** At end of shift, a dispatcher driver closing a large number of deliveries skips the compliance checks (including cost and invoice fields) because each takes 3 extra screens. Instead, he re-enters them in a Google Sheet that finance reconciles by hand.
+- **Friction / moment of misery , the specific pain blocking their goal:** At end of shift, a driver closing a large number of deliveries skips the compliance checks (including cost and invoice fields) because each takes 3 extra screens. Instead, he re-enters them in a Google Sheet that finance reconciles by hand.
 - **Current workaround , the external tool or manual process they rely on (M2):** The users skip filling in some info that then they  re-enter in a Google Sheet that finance reconciles by hand.
 - **Problem Hook , your one-sentence framing of the business crisis (M1):** We must stop mid-market fleets from churning to leaner tools by removing the unnecessary steps that slow frontline operators' daily dispatch work.
 - **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline fleet operators, we will restore fast execution on core coordination tasks (eg. assigning loads, closing deliveries) while keeping enterprise compliance lightweight because operational slowdown is driving daily users off the platform and putting core revenue at risk of churning to leaner tools.
@@ -35,9 +35,9 @@ Other indexes for Scheduling and Reporting are below 2, but those are not critic
 These low scores contribute to a plunge of the NPS over the last two years, from +18 to 0.2
 
 ## Step 3 · Craft your hypothesis
-- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** At end of shift, a dispatcher driver closing a large number of deliveries  skips the compliance checks (including cost and invoice fields) because each takes 3 extra screens. Instead, he re-enters them in a Google Sheet that finance reconciles by hand.
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** At end of shift, a driver closing a large number of deliveries  skips the compliance checks (including cost and invoice fields) because each takes 3 extra screens. Instead, he re-enters them in a Google Sheet that finance reconciles by hand.
 - **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** Drop-off for compliance checks goes from 71% to 48%
-- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** Dispatch drivers
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** Drivers
 - **Problem you are solving , one sentence describing the specific friction this initiative removes:** Drivers skip compliance and cost fields when closing deliveries at end of shift because each takes 3 extra screens, which pushes the data into a Google Sheet that finance reconciles by hand.
 - **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Drivers logging compliance details in the app in a seamless and quick way. It maps to retention as a faster close-out will result in fewer abandoned records, no sheets workaround, lower finance reconciliation cost, users engaged. All the above will impact in customer retention.
 - **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Percentage of closed deliveries with compliance checks completed in the app. Baseline 48% → target ~60–65%
