@@ -12,4 +12,4 @@ When the app crashes past ~40 stops, call the office and have the remaining stop
 Finish the route from paper and messages, outside the app.
 - **Core frustration, the exact moment the process feels most “broken”:** The mid-route crash. Around stop 40, the app crashes and the rest of the route disappears. The driver has to stop, phone the office, and spend about 20 minutes rebuilding the route by voice, then finish the day off-app. It hits the most experienced drivers hardest, because they run the longest routes.
 - **The evidence, a specific quote or behavior from the research that proves this:** 5 of 7 focus-group drivers keep a paper manifest specifically in case the app fails. A dispatcher called the WhatsApp group "the real system." "Mark delivered" is the top frontline complaint and has directly pushed drivers to text dispatchers instead.
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://github.com/asancholopez/pm-final-project/blob/main/02-discovery/journey-map.html
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** [journey-map.html](journey-map.html)
