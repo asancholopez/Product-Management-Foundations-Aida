@@ -12,7 +12,7 @@
 - **Friction / moment of misery , the specific pain blocking their goal:** At end of shift, a dispatcher driver closing a large number of deliveries skips the compliance checks (including cost and invoice fields) because each takes 3 extra screens. Instead, he re-enters them in a Google Sheet that finance reconciles by hand.
 - **Current workaround , the external tool or manual process they rely on (M2):** The users skip filling in some info that then they  re-enter in a Google Sheet that finance reconciles by hand.
 - **Problem Hook , your one-sentence framing of the business crisis (M1):** We must stop mid-market fleets from churning to leaner tools by removing the unnecessary steps that slow frontline operators' daily dispatch work.
-- **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline fleet operators, we will restore fast execution on core coordination tasks while keeping enterprise compliance out of sight because operational slowdown is driving daily users off the platform and putting core revenue at risk of churning to leaner tools.
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline fleet operators, we will restore fast execution on core coordination tasks (eg. assigning loads, closing deliveries) while keeping enterprise compliance lightweight because operational slowdown is driving daily users off the platform and putting core revenue at risk of churning to leaner tools.
 
 ## Read your data snapshots
 - **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _(not filled in)_
