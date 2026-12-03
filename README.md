@@ -43,11 +43,14 @@ pm-final-project/
 │   └── problem-hook.md                    ← M1 lab 2: problem hook + value prop ★ Deliverable 1
 ├── 02-discovery/
 │   ├── ai-synthesis.md                    ← M2 lab 1: product health & insights summary
-│   └── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
+│   ├── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
+│   └── journey-map.html                   ← M2 lab 2: future-state journey map
 ├── 03-analytics/
 │   └── hypothesis-and-metrics.md          ← M3: hypothesis + success metrics ★ Deliverable 3
 ├── 04-roadmap/
 │   ├── roadmap-prd-prototype.md           ← M4 lab 1: roadmap + prioritization ★ Deliverable 4
+│   ├── roadmap.html                       ← M4 lab 1: clickable Now / Next / Later roadmap
+│   ├── roadmap-preview.png                ← M4 lab 1: screenshot of roadmap.html
 │   └── prd-and-prototype.md               ← M4 lab 2: PRD + prototype
 ├── 05-experimentation/
 │   └── experimentation-plan.md            ← M5: experimentation plan          ★ Deliverable 5
