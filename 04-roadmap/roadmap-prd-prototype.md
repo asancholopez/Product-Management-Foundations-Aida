@@ -4,6 +4,34 @@
 > Do the lab in the **Module 4 · Exercise 1 Guide** (linked from the Module 4 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Exercise 2 PRD sprint lands in `prd-and-prototype.md`.)
 
+## Responses
+
+### Your strategic anchors
+
+- **Persona (M2), who are you solving for?:** Dispatch drivers
+- **Primary success metric (M3), your leading indicator:** Percentage of closed deliveries with compliance checks completed in the app. Baseline 48% → target ~60–65%. Plus time to complete the compliance step: 11.3 → ≤5 min.
+- **Moment of misery (M2), the specific friction blocking the goal:** Percentage of closed deliveries with compliance checks completed in the app. Baseline 48% → target ~60–65%. Plus time to complete the compliance step: 11.3 → ≤5 min.
+- **Guardrail metric (M3), what must not drop or break:** Compliance record accuracy: audit pass rate is equal or higher than current rate. We do not have such number in the exercise. Completion time on core dispatch flows (Dispatch Board, Route Optimizer): Dispatch Board / Route Optimizer task time does not increase more than 5%.
+
+### Scan the backlog & set a human baseline
+
+- **My instinctive highest-impact picks before Claude (2 to 3 feature IDs + why they move my M3 metric):** My picks:
+  - **B1) One-click compliance Checklist.** This will shorten the process and the time that fleet drivers need to complete the compliance checks.
+  - **B4) Core dispatch/compliance/handoff in 2 taps.** This will streamline coordinators workflow, that will result in a cleaner flow for fleet drivers. The easier it is for drivers to complete their job in the app, the higher the adoption will be.
+
+### Override with your evidence
+
+- **Where did you override Claude? (feature + old vs. new score or lane + why):** I moved B5 (Step Progress Indicator) from Later to Kill, because it doesn't add to the goal we are trying to accomplish, which is to shorten the time it takes drivers to complete compliance checks. I also moved B6 (Driver Alert Notifications, compliance nudge to all accounts), to keep the balance on the mix line to 70/20/10.
+- **Did Claude over-value a Sales/Eng request your M2 interviews don't support?:** Smart pre-fill has been over valued. It is not mentioned in the evidence, although it looks attractive for an easy-looking solution.
+- **Did it underweight something your M3 cohort/funnel data strongly supports?:** No
+
+### Check the roadmap before you ship
+
+- **My Now lane: one major project + one quick win, and what each ships:** One click compliance checklist. B1. Quick win B6a
+- **My 70 / 20 / 10 check: mix reported in the file matches what I intend to ship:** My mix is 67 / 33 / 0.
+- **What I cut, and the "no" I'm protecting the scope from:** B5, B2, B7, B5, B3, B4
+- **My Later backlog: explore bets and requests I'm parking, and where each came from:** Features that will not move my metrics immediately but that will be required for a consistent UX. As in:
+
 ## Roadmap
 
 _RouteLogic Velocity · Persona: drivers · Primary metric: % of closed deliveries with compliance completed in-app (48% → 60–65%) and compliance step time (11.3 → ≤5 min) · Guardrails: audit pass rate ≥ current; Dispatch Board / Route Optimizer task time +≤5% · Team: 2 eng + 1 designer + 1 CS lead · 4-week pilot, 3 accounts._
