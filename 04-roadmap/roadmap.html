@@ -13,6 +13,7 @@
     --exp-bg: #fbecc6; --exp-fg: #5c3a00;
     --qw-fg: #0d4a26; --mp-fg: #0b2f6b; --fi-fg: #4a4f57; --ts-fg: #8a1414;
     --lane-now: #0b4fb3; --lane-next: #5b3fa8; --lane-later: #4a4f57; --lane-cut: #8a1414;
+    --bar-core: #0b4fb3; --bar-adj: #17733d; --bar-exp: #8a5a00;
   }
   [data-theme="dark"] {
     --bg: #0f1216; --surface: #171b21; --card: #1d222a; --border: #3a424e;
@@ -22,6 +23,7 @@
     --exp-bg: #4a3200; --exp-fg: #fbecc6;
     --qw-fg: #8fe0ad; --mp-fg: #a9c8ff; --fi-fg: #c8cdd5; --ts-fg: #ffa3a3;
     --lane-now: #8ab8ff; --lane-next: #c4b2ff; --lane-later: #c8cdd5; --lane-cut: #ffa3a3;
+    --bar-core: #8ab8ff; --bar-adj: #8fe0ad; --bar-exp: #f5c96b;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
@@ -30,15 +32,20 @@
   .sub { margin: 0; color: var(--muted); max-width: 900px; }
   .toggle { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }
   .toggle:focus-visible, .card-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .mix { margin: 12px 28px 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
-  .mix strong { color: var(--text); }
-  .mix span { color: var(--muted); }
+  .panel { margin: 12px 28px 0; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  .panel p { margin: 0; }
+  .panel .muted { color: var(--muted); margin-top: 6px; }
+  .bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin: 10px 0 6px; border: 1px solid var(--border); background: var(--card); }
+  .bar span { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; color: var(--text); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
   main { padding: 20px 28px 40px; }
   .lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   @media (max-width: 900px) { .lanes { grid-template-columns: 1fr; } }
   .lane { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
   .lane h2 { margin: 0 0 2px; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
   .lane h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+  .lane h2 .count { font-weight: 400; color: var(--muted); font-size: .9rem; }
   .lane .hint { margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
   .lane[data-lane="Now"] { --dot: var(--lane-now); }
   .lane[data-lane="Next"] { --dot: var(--lane-next); }
@@ -51,8 +58,8 @@
   .card-btn { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; cursor: pointer; border-radius: 10px; }
   .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .id { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .chev { color: var(--muted); transition: transform .15s; }
-  .card[aria-expanded="true"] .chev, .card-btn[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .chev { color: var(--muted); display: inline-block; transition: transform .15s; }
+  .card-btn[aria-expanded="true"] .chev { transform: rotate(90deg); }
   .title { margin: 4px 0 8px; font-weight: 600; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { font-size: .78rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--text); background: var(--card); white-space: nowrap; }
@@ -63,7 +70,7 @@
   .chip.q-MajorProject { color: var(--mp-fg); font-weight: 600; }
   .chip.q-FillIn { color: var(--fi-fg); font-weight: 600; }
   .chip.q-TimeSinker { color: var(--ts-fg); font-weight: 600; }
-  .details { padding: 0 14px 14px; border-top: 1px solid var(--border); margin-top: 0; }
+  .details { padding: 0 14px 14px; border-top: 1px solid var(--border); }
   .details[hidden] { display: none; }
   .details dl { margin: 10px 0 0; }
   .details dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: 8px; }
@@ -80,28 +87,41 @@
   <button class="toggle" id="themeToggle" type="button" aria-pressed="false">Switch to dark theme</button>
 </header>
 
-<div class="mix" id="mix" role="note"></div>
+<section class="panel" aria-labelledby="mixTitle">
+  <p id="mixTitle"><strong id="mixLine"></strong></p>
+  <div class="bar" id="mixBar" role="img"></div>
+  <div class="legend">
+    <span><i style="background:var(--bar-core)"></i>70 Core</span>
+    <span><i style="background:var(--bar-adj)"></i>20 Adjacent</span>
+    <span><i style="background:var(--bar-exp)"></i>10 Explore</span>
+  </div>
+  <p class="muted">Closest the lane rules allow: Now holds at most two items, so it can cover at most two buckets. The 10% Explore allocation is deferred, not dropped: no Explore item reached Value 4, so the Explore bet (B1x) sits in Later and is decided at the week-4 pilot readout.</p>
+</section>
+
+<section class="panel" aria-label="Evidence note">
+  <p class="muted" style="margin-top:0">Evidence: the compliance problem comes from M3 data (funnel 71% → 48% at the compliance step, 11.3 vs 3.0 min, Compliance Checklist adoption 64%, Compliance CSAT 2.8). M2 interviews centre on mid-route crashes and the Mark Delivered flow; compliance was chosen because it is quantified and measurable inside a 4-week pilot.</p>
+</section>
 
 <main>
   <div class="lanes">
     <section class="lane" data-lane="Now" aria-labelledby="h-now">
-      <h2 id="h-now">Now</h2>
-      <p class="hint">This 4-week pilot · one major project v1 (quick-win slot intentionally empty)</p>
+      <h2 id="h-now">Now <span class="count"></span></h2>
+      <p class="hint">This 4-week pilot · one major project v1 + one quick win</p>
       <div class="cards"></div>
     </section>
     <section class="lane" data-lane="Next" aria-labelledby="h-next">
-      <h2 id="h-next">Next</h2>
+      <h2 id="h-next">Next <span class="count"></span></h2>
       <p class="hint">Next 1–2 cycles · scoped</p>
       <div class="cards"></div>
     </section>
     <section class="lane" data-lane="Later" aria-labelledby="h-later">
-      <h2 id="h-later">Later</h2>
-      <p class="hint">Fill-Ins and outcomes we are not chasing this quarter</p>
+      <h2 id="h-later">Later <span class="count"></span></h2>
+      <p class="hint">Explore bet and Fill-Ins we are not chasing this quarter</p>
       <div class="cards"></div>
     </section>
   </div>
   <section class="lane cut" data-lane="Cut" aria-labelledby="h-cut">
-    <h2 id="h-cut">Cut List</h2>
+    <h2 id="h-cut">Cut List <span class="count"></span></h2>
     <p class="hint">Time Sinkers and anything else we are saying no to this quarter</p>
     <div class="cards"></div>
   </section>
@@ -112,22 +132,28 @@
 const PRIMARY = "Primary: in-app compliance completion 48% → 60–65%; step time 11.3 → ≤5 min";
 const items = [
   { id:"B1a", feature:"One-Click Compliance Checklist v1", value:5, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Now",
-    rationale:"Directly removes the 3-extra-screens friction that drops completion 71% → 48%; the hypothesis itself.",
+    rationale:"Targets the step where M3 shows completion falling 71% → 48% (11.3 vs 3.0 min); the hypothesis itself.",
     metric:PRIMARY + " (both legs, directly). Guardrail watch: audit pass rate on pre-filled records.",
-    ships:"Single-screen compliance close-out replacing the 3 extra screens; cost and invoice fields pre-filled from the delivery record and editable; feature-flagged for the 3 pilot accounts; instrumented for completion % and step time.",
+    ships:"Single-screen compliance close-out replacing the current multi-screen flow; cost and invoice fields pre-filled from the delivery record and editable; feature-flagged for the 3 pilot accounts; instrumented for completion % and step time.",
     done:"Live for all drivers in the 3 pilot accounts by end of week 2. Done at the week-4 readout: completion %, median step time, and a CS-lead audit spot-check against the finance Google Sheet." },
-  { id:"B1", feature:"Compliance Checklist full rollout + compliance nudge (absorbs B6)", value:5, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Next",
-    rationale:"Scale only if the pilot clears ≥60% completion and ≤5 min with audit pass rate held; the folded-in nudge recovers deliveries closed without compliance.",
+  { id:"B6a", feature:"Compliance-incomplete nudge (Driver Alerts v1)", value:4, effort:2, quadrant:"Quick Win", bucket:"20 Adjacent", lane:"Now",
+    rationale:"Catches deliveries closed without compliance at the moment of close-out, moving completion % directly; piloting it de-risks the B1 rollout.",
+    metric:"Primary: in-app compliance completion % (recovers skipped records). Guardrail watch: Dispatch Board task time ≤ +5%.",
+    ships:"Push alert when a driver closes a delivery with compliance incomplete, deep-linking into the B1a screen. Compliance flags only; route-change alerts stay in B6c.",
+    done:"Firing in the 3 pilot accounts by end of week 3. Done when the week-4 readout reports alert → completed-compliance conversion and shows no Dispatch Board task-time regression. If B1a slips, B6a is cut first, not the instrumentation." },
+  { id:"B1", feature:"Compliance Checklist full rollout + nudge (absorbs B6)", value:5, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Next",
+    rationale:"Scale only if the pilot clears ≥60% completion and ≤5 min with audit pass rate held; rolls out the nudge B6a piloted.",
     metric:PRIMARY + " across all accounts.",
-    scope:"Extend B1a to all accounts behind the pilot go/no-go thresholds, shipping the compliance-incomplete push nudge (formerly B6) in the same release." },
-  { id:"B1b", feature:"Smart pre-fill expansion", value:4, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Next",
+    scope:"Extend B1a to all accounts behind the pilot go/no-go thresholds, rolling out the B6a nudge in the same release, tuned on pilot conversion data." },
+  { id:"B1b", feature:"Smart pre-fill expansion (rules-based)", value:4, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Next",
     rationale:"Closes the gap from ~5 min toward the 3.0-min benchmark once v1 proves drivers trust pre-filled values.",
     metric:"Primary: compliance step time ≤5 min → toward 3.0-min benchmark. Guardrail: audit pass rate.",
-    scope:"Auto-derive the remaining compliance fields from route and invoice data." },
-  { id:"B6a", feature:"Compliance-incomplete nudge", value:4, effort:2, quadrant:"Quick Win", bucket:"20 Adjacent", lane:"Later",
-    rationale:"Deferred by product decision to keep the pilot focused on B1a alone; still the only Quick Win that moves completion %. If B1 ships the folded-in nudge, retire this item.",
-    metric:"Primary: in-app compliance completion % (recovers skipped records). Guardrail watch: Dispatch Board task time ≤ +5%.",
-    outcome:"Drivers who close a delivery with compliance incomplete are prompted to finish it in-app at the moment of close-out.", source:"Drivers (original B6 Driver Alert Notifications request)" },
+    scope:"Auto-derive the remaining compliance fields from route and invoice data using rules." },
+  { id:"B1x", feature:"AI-assisted pre-fill (Explore split of B1b)", value:3, effort:2, quadrant:"Fill-In", bucket:"10 Explore", lane:"Later",
+    rationale:"Unproven bet: could close the gap to the 3.0-min benchmark, but no evidence yet that AI-filled fields pass audit. Time-boxed offline feasibility test on pilot data, no driver-facing change.",
+    metric:"Primary: compliance step time → 3.0-min benchmark. Guardrail risk: audit pass rate on AI-filled fields.",
+    outcome:"Learn whether AI can pre-fill compliance fields accurately enough to reach the 3.0-min benchmark without lowering the audit pass rate.",
+    source:"Pilot learnings (Explore split of B1b), not the original backlog" },
   { id:"B6c", feature:"Route-change alerts", value:3, effort:2, quadrant:"Fill-In", bucket:"20 Adjacent", lane:"Later",
     rationale:"Useful to drivers but does not move compliance completion or time.",
     metric:"No direct link to the primary metric.",
@@ -198,15 +224,23 @@ function render() {
     host.appendChild(card);
   });
 
+  document.querySelectorAll(".lane").forEach(l => {
+    l.querySelector(".count").textContent = `(${l.querySelectorAll(".card").length})`;
+  });
+
   const now = items.filter(i => i.lane === "Now");
-  const count = p => now.filter(i => i.bucket.startsWith(p)).length;
-  const eff = p => now.filter(i => i.bucket.startsWith(p)).reduce((a, i) => a + i.effort, 0);
-  const totC = now.length, totE = now.reduce((a, i) => a + i.effort, 0);
-  const pct = (n, d) => Math.round(100 * n / d);
-  document.getElementById("mix").innerHTML =
-    `<strong>Now lane mix (70 / 20 / 10): ${pct(count("70"),totC)}% Core / ${pct(count("20"),totC)}% Adjacent / ${pct(count("10"),totC)}% Explore by item count; ` +
-    `${pct(eff("70"),totE)} / ${pct(eff("20"),totE)} / ${pct(eff("10"),totE)} weighted by effort.</strong> ` +
-    `<span>Quick-win slot intentionally empty: B6a moved to Later by product decision, and no other Quick Win moves the primary metric. 0% Explore: no Explore item reached Value 4.</span>`;
+  const sum = (arr, f) => arr.reduce((a, i) => a + f(i), 0);
+  const totE = sum(now, i => i.effort), totC = now.length;
+  const by = p => now.filter(i => i.bucket.startsWith(p));
+  const pctE = p => Math.round(100 * sum(by(p), i => i.effort) / totE);
+  const pctC = p => Math.round(100 * by(p).length / totC);
+  const e = [pctE("70"), pctE("20"), pctE("10")], c = [pctC("70"), pctC("20"), pctC("10")];
+  document.getElementById("mixLine").textContent =
+    `Now lane mix (70 / 20 / 10): ${e[0]}% Core / ${e[1]}% Adjacent / ${e[2]}% Explore by effort; ${c[0]} / ${c[1]} / ${c[2]} by item count.`;
+  const bar = document.getElementById("mixBar");
+  bar.setAttribute("aria-label", `Effort mix: ${e[0]}% Core, ${e[1]}% Adjacent, ${e[2]}% Explore`);
+  bar.innerHTML = [["--bar-core", e[0]], ["--bar-adj", e[1]], ["--bar-exp", e[2]]]
+    .map(([v, w]) => `<span style="width:${w}%;background:var(${v})"></span>`).join("");
 }
 
 const root = document.documentElement, toggle = document.getElementById("themeToggle");
