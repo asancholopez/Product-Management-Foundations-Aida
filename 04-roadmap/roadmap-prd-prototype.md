@@ -36,7 +36,7 @@
 
 _RouteLogic Velocity · Persona: drivers · Primary metric: % of closed deliveries with compliance completed in-app (48% → 60–65%) and compliance step time (11.3 → ≤5 min) · Guardrails: audit pass rate ≥ current; Dispatch Board / Route Optimizer task time +≤5% · Team: 2 eng + 1 designer + 1 CS lead · 4-week pilot, 3 accounts._
 
-_Evidence note: the compliance problem comes from the M3 data (funnel drop 71% → 48% at the compliance step, 11.3 vs 3.0 min benchmark, Compliance Checklist adoption 64%, Compliance CSAT 2.8). The M2 interviews centre on mid-route crashes and the Mark Delivered flow; compliance was chosen because it is quantified and can be measured inside a 4-week pilot._
+_Evidence note: the compliance problem comes from the M3 data (funnel drop 71% → 48% at the compliance step, 11.3 vs 3.0 min benchmark, Compliance Checklist adoption 64%, Compliance CSAT 2.8). The M2 interviews centre on mid-route crashes and the Mark Delivered flow; compliance was chosen because it is quantified and can be measured inside a 4-week pilot. The backlog's B1 description cites a 14.6-min compliance step; this roadmap scores against the M3 baseline of 11.3 min, which is the number the primary metric tracks._
 
 ### Scoring
 
@@ -74,6 +74,8 @@ _Capacity: 2 eng + 1 designer + 1 CS lead, 4-week pilot on 3 accounts. One major
 
 - **B1 · Compliance Checklist full rollout (absorbs B6):** extend B1a to all accounts if the pilot clears ≥60% completion and ≤5 min with audit pass rate held, rolling out the B6a nudge in the same release, tuned on pilot conversion data.
 - **B1b · Smart pre-fill expansion:** auto-derive the remaining compliance fields from route and invoice data (rules-based) to push step time toward the 3.0-min benchmark.
+
+_There is no separate quick win in Next: the backlog's only Quick Win (B6a) ships in Now and its rollout is folded into B1._
 
 ### Later
 
