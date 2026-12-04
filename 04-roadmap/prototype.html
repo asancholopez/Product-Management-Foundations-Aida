@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic · One-Click Compliance Checklist v1 (prototype)</title>
+<style>
+  :root {
+    --bg: #f3f4f6; --surface: #ffffff; --surface-2: #f8f9fb; --border: #c9ced6;
+    --text: #16181d; --muted: #4a515c;
+    --primary: #0b5cad; --on-primary: #ffffff; --primary-soft: #e6f0fa;
+    --ok: #11703a; --ok-bg: #e7f5ec;
+    --err: #a8201a; --err-bg: #fdecea;
+    --warn: #7a4b00; --warn-bg: #fff3dc;
+    --focus: #0b5cad;
+  }
+  [data-theme="dark"] {
+    --bg: #0f1115; --surface: #1a1d23; --surface-2: #22262d; --border: #3b414b;
+    --text: #eef0f3; --muted: #b6bcc6;
+    --primary: #7cb8ff; --on-primary: #0a1628; --primary-soft: #1d2d42;
+    --ok: #7fe0a3; --ok-bg: #143020;
+    --err: #ffb0a8; --err-bg: #3b1714;
+    --warn: #ffd38a; --warn-bg: #3a2a0c;
+    --focus: #7cb8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .toolbar {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center;
+    padding: 10px; border-bottom: 1px solid var(--border); background: var(--surface);
+    font-size: 14px;
+  }
+  .toolbar .label { color: var(--muted); }
+  .phone {
+    max-width: 420px; margin: 16px auto 32px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 18px; overflow: hidden; min-height: 640px;
+  }
+  header.app { padding: 16px 18px 12px; border-bottom: 1px solid var(--border); }
+  header.app h1 { font-size: 19px; margin: 0 0 2px; }
+  header.app p { margin: 0; color: var(--muted); font-size: 14px; }
+  main { padding: 14px 18px 22px; }
+  button {
+    font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); padding: 9px 14px; min-height: 44px;
+  }
+  button.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+  button.block { width: 100%; }
+  button:disabled { opacity: .75; cursor: progress; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .counter {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--primary-soft); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px;
+  }
+  .counter strong { font-size: 18px; }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .meta { font-size: 14px; color: var(--muted); }
+  .chip { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-top: 3px; }
+  .chip.open { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+  .chip.missing { background: var(--warn-bg); color: var(--warn); }
+  .chip.done { background: var(--ok-bg); color: var(--ok); }
+  .topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .timer { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+  fieldset { border: 0; margin: 0 0 6px; padding: 0; }
+  .check { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .check .q { margin-bottom: 6px; }
+  .seg { display: inline-flex; gap: 6px; }
+  .seg button { min-width: 72px; }
+  .seg button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+  .field { margin: 14px 0 4px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .field input {
+    width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; min-height: 44px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  }
+  .tag { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .tag.edited { color: var(--warn); font-weight: 600; }
+  .tag.missing { color: var(--err); font-weight: 600; }
+  .error { color: var(--err); font-size: 14px; font-weight: 600; margin-top: 4px; }
+  .banner { border-radius: 12px; padding: 12px 14px; margin: 14px 0; }
+  .banner.err { background: var(--err-bg); color: var(--err); }
+  .banner.err p { margin: 4px 0 10px; color: var(--text); }
+  .banner.ok { background: var(--ok-bg); color: var(--ok); }
+  .success-head { text-align: center; padding: 14px 0 6px; }
+  .tick {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center;
+    background: var(--ok-bg); color: var(--ok); font-size: 34px; font-weight: 700;
+  }
+  .success-head h2 { color: var(--ok); margin: 0 0 4px; font-size: 22px; }
+  dl.summary { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 16px 0; }
+  dl.summary dt { color: var(--muted); }
+  dl.summary dd { margin: 0; font-weight: 600; }
+  .stack > * + * { margin-top: 10px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+
+<div class="toolbar" role="region" aria-label="Prototype controls">
+  <span class="label">Prototype controls:</span>
+  <button id="signal" aria-pressed="false">Weak signal: off</button>
+  <button id="theme" aria-pressed="false">Dark theme</button>
+  <button id="reset">Reset demo</button>
+</div>
+
+<div class="phone">
+  <header class="app">
+    <h1>RouteLogic · Driver</h1>
+    <p>Sam R. · Today's route · pilot account</p>
+  </header>
+  <main id="app" tabindex="-1"></main>
+</div>
+
+<script>
+/* One in-memory state object (the plain-JS equivalent of useState). No APIs, no login, no storage. */
+const CHECKS = [
+  { id: "pod", q: "Proof of delivery captured?" },
+  { id: "sig", q: "Recipient signature captured?" },
+  { id: "dmg", q: "Goods delivered undamaged?" },
+  { id: "vehicle", q: "Vehicle and load check done?" }
+];
+
+function initialDeliveries() {
+  const rows = [
+    ["D-1041", "12 Harbor Rd", "done", 84.10, "INV-55120"],
+    ["D-1042", "7 Mill Lane", "done", 46.00, "INV-55121"],
+    ["D-1043", "220 Elm St", "done", 112.75, "INV-55122"],
+    ["D-1044", "3 Station Sq", "done", 39.90, "INV-55123"],
+    ["D-1045", "88 Quarry Way", "done", 61.20, "INV-55124"],
+    ["D-1046", "15 Birch Ct", "done", 72.40, "INV-55125"],
+    ["D-1047", "402 Dock Ave", "done", 95.00, "INV-55126"],
+    ["D-1048", "9 Kiln St", "done", 28.60, "INV-55127"],
+    ["D-1049", "51 Canal Row", "done", 54.30, "INV-55128"],
+    ["D-1050", "6 Ferry Rd", "missing", 133.80, "INV-55129"],
+    ["D-1051", "77 Orchard Pl", "missing", 41.15, null],        /* invoice missing from record */
+    ["D-1052", "130 Ridge Blvd", "open", 67.50, "INV-55131"]
+  ];
+  return rows.map(([id, addr, status, cost, inv]) => ({
+    id, addr, status, record: { cost, invoice: inv }, draft: null, savedAt: null, seconds: null, elapsed: 0
+  }));
+}
+
+let state = {
+  screen: "list",            // "list" | "compliance" | "success"
+  deliveries: initialDeliveries(),
+  currentId: null,
+  weakSignal: false,
+  saving: false,
+  saveFailed: false,
+  errors: {},
+  submitted: false,
+  startedAt: null,
+  lastSaved: null
+};
+
+function setState(patch) { state = { ...state, ...patch }; render(); }
+const $app = document.getElementById("app");
+const current = () => state.deliveries.find(d => d.id === state.currentId);
+const pending = () => state.deliveries.filter(d => d.status !== "done");
+const fmtMoney = n => "$" + Number(n).toFixed(2);
+const fmtTime = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- Screen 1: entry point ---------- */
+function viewList() {
+  const p = pending().length, total = state.deliveries.length;
+  const rows = state.deliveries.map(d => {
+    let chip, action = "";
+    if (d.status === "done") chip = `<span class="chip done">Complete</span>`;
+    if (d.status === "missing") {
+      chip = `<span class="chip missing">Compliance missing</span>`;
+      action = `<button class="primary" data-open="${d.id}">Complete compliance</button>`;
+    }
+    if (d.status === "open") {
+      chip = `<span class="chip open">Open</span>`;
+      action = `<button class="primary" data-close="${d.id}">Close delivery</button>`;
+    }
+    return `<li><div><div><strong>${d.id}</strong> · ${esc(d.addr)}</div>${chip}</div>${action}</li>`;
+  }).join("");
+  const head = p === 0
+    ? `<div class="banner ok" role="status"><strong>All ${total} deliveries complete. You're done.</strong></div>`
+    : `<div class="counter" role="status"><span>Compliance pending</span><strong>${p} of ${total}</strong></div>`;
+  return `<h2 class="sr-only">Today's deliveries</h2>${head}<ul class="list">${rows}</ul>`;
+}
+
+/* ---------- Screen 2: feature core (one screen) ---------- */
+function ensureDraft(d) {
+  if (!d.draft) d.draft = {
+    answers: {},
+    cost: d.record.cost == null ? "" : d.record.cost.toFixed(2),
+    invoice: d.record.invoice || ""
+  };
+  return d.draft;
+}
+function fieldTag(recordVal, val, fmt) {
+  if (recordVal == null && val === "") return `<div class="tag missing">Missing from delivery record. Please enter it.</div>`;
+  if (recordVal != null && val === fmt(recordVal)) return `<div class="tag">From delivery record</div>`;
+  return `<div class="tag edited">Edited by you</div>`;
+}
+function viewCompliance() {
+  const d = current(), dr = ensureDraft(d), e = state.errors;
+  const checks = CHECKS.map(c => {
+    const a = dr.answers[c.id];
+    return `<div class="check"><div class="q" id="q-${c.id}">${c.q}</div>
+      <div class="seg" role="group" aria-labelledby="q-${c.id}">
+        <button type="button" data-ans="${c.id}:yes" aria-pressed="${a === "yes"}">Yes</button>
+        <button type="button" data-ans="${c.id}:no" aria-pressed="${a === "no"}">No</button>
+      </div>${e[c.id] ? `<div class="error">${e[c.id]}</div>` : ""}</div>`;
+  }).join("");
+  const failed = state.saveFailed ? `<div class="banner err" role="alert"><strong>Not saved. No connection.</strong>
+      <p>Your answers are kept on this screen. Nothing was recorded yet.</p>
+      <button class="primary block" id="retry">Retry save</button></div>` : "";
+  return `<div class="topline">
+      <button id="later">‹ Later</button>
+      <span class="timer" aria-live="off">Step time <span id="t">0:00</span> · target ≤5:00</span>
+    </div>
+    <h2 style="margin:0 0 2px;font-size:20px">Compliance · ${d.id}</h2>
+    <div class="meta">${esc(d.addr)}</div>
+    ${failed}
+    <fieldset><legend class="sr-only">Compliance checks</legend>${checks}</fieldset>
+    <div class="field"><label for="cost">Delivery cost</label>
+      <input id="cost" inputmode="decimal" value="${esc(dr.cost)}" autocomplete="off">
+      ${fieldTag(d.record.cost, dr.cost, v => v.toFixed(2))}
+      ${e.cost ? `<div class="error">${e.cost}</div>` : ""}</div>
+    <div class="field"><label for="invoice">Invoice number</label>
+      <input id="invoice" value="${esc(dr.invoice)}" autocomplete="off">
+      ${fieldTag(d.record.invoice, dr.invoice, v => v)}
+      ${e.invoice ? `<div class="error">${e.invoice}</div>` : ""}</div>
+    <div style="margin-top:18px">
+      <button class="primary block" id="complete" ${state.saving ? "disabled" : ""}>
+        ${state.saving ? "Saving…" : "Complete compliance"}</button>
+    </div>
+    <p class="note">Illustrative checks. In the product, the list comes from the account's compliance setup.</p>`;
+}
+
+/* ---------- Screen 3: success / confirmation ---------- */
+function viewSuccess() {
+  const d = state.deliveries.find(x => x.id === state.lastSaved);
+  const left = pending().length;
+  const within = d.seconds <= 300;
+  const next = pending()[0];
+  return `<div class="success-head" role="status">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2>Saved to RouteLogic</h2>
+      <div>at ${d.savedAt}. Recorded, no need to note it anywhere else.</div>
+    </div>
+    <dl class="summary">
+      <dt>Delivery</dt><dd>${d.id} · ${esc(d.addr)}</dd>
+      <dt>Cost</dt><dd>${fmtMoney(d.draft.cost)}</dd>
+      <dt>Invoice</dt><dd>${esc(d.draft.invoice)}</dd>
+      <dt>Checks</dt><dd>${CHECKS.length} of ${CHECKS.length} answered</dd>
+      <dt>Step time</dt><dd>${fmtTime(d.seconds)} ${within ? "(within ≤5:00 target)" : "(over 5:00 target)"}</dd>
+      <dt>Still pending</dt><dd>${left === 0 ? "None, shift complete" : left + " of " + state.deliveries.length}</dd>
+    </dl>
+    <div class="stack">
+      ${next ? `<button class="primary block" id="next" data-target="${next.id}" data-kind="${next.status}">Next pending delivery (${next.id})</button>` : ""}
+      <button class="block" id="back">Back to today's list</button>
+    </div>`;
+}
+
+/* ---------- render + events ---------- */
+let tick = null;
+function render() {
+  $app.innerHTML = state.screen === "list" ? viewList()
+    : state.screen === "compliance" ? viewCompliance() : viewSuccess();
+  clearInterval(tick);
+  if (state.screen === "compliance") {
+    const upd = () => { const el = document.getElementById("t"); if (el) el.textContent = fmtTime(stepSeconds(current())); };
+    upd(); tick = setInterval(upd, 1000);
+  }
+}
+
+/* Step time is cumulative across every visit to the screen (first open → saved), not per visit. */
+const stepSeconds = d => d.elapsed + (Date.now() - state.startedAt) / 1000;
+function leaveCompliance() { const d = current(); if (d && state.startedAt) d.elapsed = stepSeconds(d); }
+
+function openCompliance(id) {
+  const d = state.deliveries.find(x => x.id === id);
+  if (d.status === "open") d.status = "missing";          // closing the delivery; compliance now pending
+  setState({ screen: "compliance", currentId: id, errors: {}, saveFailed: false, saving: false, startedAt: Date.now() });
+  $app.focus();
+}
+
+function validate(d) {
+  const errors = {}, dr = d.draft;
+  CHECKS.forEach(c => { if (!dr.answers[c.id]) errors[c.id] = "Answer Yes or No."; });
+  const n = Number(dr.cost);
+  if (dr.cost.trim() === "" || !isFinite(n) || n <= 0) errors.cost = "Enter a cost greater than 0.";
+  if (dr.invoice.trim() === "") errors.invoice = "Enter the invoice number.";
+  return errors;
+}
+
+function save() {
+  const d = current();
+  const errors = validate(d);
+  if (Object.keys(errors).length) {
+    setState({ errors, saveFailed: false });
+    const firstKey = Object.keys(errors)[0];
+    const el = document.getElementById(firstKey) || document.querySelector(`[data-ans^="${firstKey}:"]`);
+    if (el) el.focus();
+    return;
+  }
+  setState({ errors: {}, saving: true, saveFailed: false });
+  setTimeout(() => {                                       // simulated write; no network
+    if (state.weakSignal) { setState({ saving: false, saveFailed: true }); document.getElementById("retry")?.focus(); return; }
+    d.status = "done";
+    d.seconds = stepSeconds(d);
+    d.savedAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    setState({ saving: false, screen: "success", lastSaved: d.id });
+    $app.focus();
+  }, 900);
+}
+
+$app.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.open) return openCompliance(b.dataset.open);
+  if (b.dataset.close) return openCompliance(b.dataset.close);
+  if (b.dataset.ans) {
+    const [id, v] = b.dataset.ans.split(":");
+    const dr = current().draft; dr.answers[id] = v;
+    const errors = { ...state.errors }; delete errors[id];
+    setState({ errors });
+    document.querySelector(`[data-ans="${id}:${v}"]`)?.focus();
+    return;
+  }
+  if (b.id === "complete" || b.id === "retry") return save();
+  if (b.id === "later") { leaveCompliance(); return setState({ screen: "list", currentId: null }); }
+  if (b.id === "back") return setState({ screen: "list", currentId: null });
+  if (b.id === "next") return openCompliance(b.dataset.target);
+});
+
+$app.addEventListener("input", ev => {
+  const d = current(); if (!d || !d.draft) return;
+  if (ev.target.id === "cost" || ev.target.id === "invoice") {
+    d.draft[ev.target.id] = ev.target.value;
+    /* update the "From record / Edited" tag without re-rendering (keeps cursor position) */
+    const wrap = ev.target.parentElement, tag = wrap.querySelector(".tag");
+    const rec = d.record[ev.target.id];
+    const html = ev.target.id === "cost" ? fieldTag(rec, d.draft.cost, v => v.toFixed(2)) : fieldTag(rec, d.draft.invoice, v => v);
+    if (tag) tag.outerHTML = html;
+  }
+});
+
+/* toolbar */
+const sigBtn = document.getElementById("signal"), themeBtn = document.getElementById("theme");
+sigBtn.addEventListener("click", () => {
+  state.weakSignal = !state.weakSignal;
+  sigBtn.setAttribute("aria-pressed", state.weakSignal);
+  sigBtn.textContent = "Weak signal: " + (state.weakSignal ? "on" : "off");
+});
+themeBtn.addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeBtn.setAttribute("aria-pressed", dark);
+  themeBtn.textContent = dark ? "Light theme" : "Dark theme";
+});
+document.getElementById("reset").addEventListener("click", () => {
+  setState({ screen: "list", deliveries: initialDeliveries(), currentId: null, saving: false, saveFailed: false, errors: {}, lastSaved: null });
+});
+
+render();
+</script>
+</body>
+</html>

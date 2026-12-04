@@ -103,10 +103,129 @@ _There is no separate quick win in Next: the backlog's only Quick Win (B6a) ship
 
 _The key elements of your simplified PRD._
 
-_____
+### B1a · One-Click Compliance Checklist v1
+
+**Author:** Me · **Status:** Draft · **Target:** High-Fidelity Prototype
+
+> **Design principle:** "One-click" only counts if the driver *knows* it worked. Confirming the save is part of the core feature, not polish.
+
+#### 1. The big picture
+
+**Vision.** Every RouteLogic driver closes a delivery's compliance in the app, on one screen, and knows it was saved.
+
+**Press release.**
+
+*RouteLogic drivers close compliance in one screen.* Today a driver closing a delivery at the end of a shift faces 3 extra screens for every compliance field. So they skip the checks (cost and invoice included) and re-enter them later in a Google Sheet that finance reconciles by hand. Only 48% of closed deliveries reach a completed compliance record in the app, and the step takes 11.3 minutes against a 3.0-minute best-in-class benchmark. From this pilot, closing a delivery opens a single compliance screen with cost and invoice already filled in from the delivery record. Every check is one tap, and one button completes it.
+
+*No more "did it save?"* On weak signal, uploads used to fail silently, which is why drivers kept a paper or spreadsheet backup. Now every submit ends in a clear "Saved" or a clear "Not saved, retry", and the driver's answers are never lost. At the end of the shift the driver sees exactly which deliveries still need compliance and clears them before leaving. Finance gets complete records instead of a sheet to reconcile.
+
+**Success metrics.**
+
+| Type | Metric | Baseline → target | Decision rule (after 1 quarter, checkpoint at week 6) |
+|---|---|---|---|
+| Primary | % of closed deliveries with compliance completed in the app | 48% → 60–65% | ≥60% and ≤5 min: scale (B1) · 52–60%: iterate · <52% or any accuracy drop: kill/pivot |
+| Primary (time) | Median compliance step time (screen open → saved) | 11.3 min → ≤5 min | Same rule as above |
+| Guardrail | Compliance record accuracy: audit pass rate | ≥ current rate (baseline not given in the exercise; set it from the week-1 CS-lead spot-check) | Any drop: pause the flag and review pre-fill |
+
+#### 2. The details
+
+**User stories.**
+
+1. **As a** driver closing a delivery, **I want** the compliance checks to open right there with cost and invoice already filled in, **so that** I finish them in one go instead of 3 extra screens per field.
+   - The compliance screen opens on "Close delivery", with no menu in between.
+   - Cost and invoice show the delivery record's values and are editable.
+   - All checks and fields fit on one scrollable screen; there is no "Next" button.
+   - Pilot median step time is ≤5 min (baseline 11.3).
+2. **As a** driver on weak signal, **I want** to know for certain whether my compliance was saved, **so that** I don't keep a Google Sheet "just in case".
+   - "Saved" appears only after the record is stored, with the time it was saved.
+   - If saving fails, "Not saved" and a "Retry" button appear on the same screen, and every answer stays filled in.
+   - An unsaved delivery stays in the pending list.
+3. **As a** driver at the end of my shift, **I want** to see which of today's deliveries still need compliance, **so that** I clear them before I leave instead of reconstructing them later.
+   - The list shows today's deliveries with a counter ("3 of 12 pending").
+   - One tap on a pending delivery opens its compliance screen.
+   - When the counter reaches 0, the list says the shift is complete.
+
+**Screens to build (exactly 3).**
+
+| # | Screen | UI elements |
+|---|---|---|
+| 1 | **Entry point: Today's deliveries** | Header with driver and date · pending counter ("3 of 12 pending") · delivery rows (ID, address, status chip: *Open*, *Compliance missing*, *Complete*) · "Close delivery" button on open rows · "Complete compliance" button on *Compliance missing* rows · "all done" state when the counter is 0 |
+| 2 | **Feature core: Compliance (one screen)** | Back ("Later", leaves the delivery pending) · delivery ID and address · Yes/No toggles for each check · Cost field (pre-filled, labelled *From delivery record* or *Edited*) · Invoice number field (same labels; *Missing from record* when empty) · inline error under any field left unanswered or invalid · step timer · one "Complete compliance" button with a "Saving…" state · "Not saved, retry" banner on failure |
+| 3 | **Success: Saved confirmation** | ✓ "Saved to RouteLogic at HH:MM" · delivery summary (ID, cost, invoice, checks answered) · step time against the ≤5-min target · remaining counter · "Next pending delivery" button · "Back to today's list" button |
+
+**Functional requirements (from Must have).**
+
+1. **FR1. Entry:** the compliance screen opens in 0 extra taps from "Close delivery" (no menus).
+2. **FR2. One screen:** every check plus the cost and invoice fields are completed on a single screen, with 0 navigations to other screens.
+3. **FR3. Pre-fill:** cost and invoice are copied from the delivery record for 100% of deliveries where the value exists. They stay editable. A missing value is left empty and flagged, never estimated.
+4. **FR4. One tap per check:** each check is answered with 1 tap (Yes or No).
+5. **FR5. One action to complete:** a single "Complete compliance" button. A missing or invalid field shows an inline error under that field on the same screen, with 0 new screens.
+6. **FR6. Saved means saved:** "Saved" is shown only after the record is stored. A failure shows "Not saved" plus "Retry", keeps every answer, and allows 0 false "Saved" confirmations. The button is disabled while saving, so a double tap creates one record.
+7. **FR7. Instrumentation:** every delivery logs `compliance_completed_in_app` (true/false) and `compliance_step_seconds`. Step time adds up the time across every visit to the compliance screen, from first open to the confirmed save, so it doesn't restart after "Later" or a failed save. It also logs `save_failures` (count).
+8. **FR8. Flag:** the feature is on only for the 3 pilot accounts.
+
+**Smart behaviors.**
+
+| Situation (if…) | Outcome (then…) |
+|---|---|
+| The driver taps "Close delivery" | The compliance screen opens with cost and invoice pre-filled and the step timer started |
+| A value is missing from the delivery record | The field is empty and labelled *Missing from record*; the driver must type it in. Nothing is guessed |
+| The driver changes a pre-filled value | The label switches from *From delivery record* to *Edited* (for audit review) |
+| The driver taps Complete with a check unanswered, cost ≤0 or invoice empty | An inline error appears under that field; the screen doesn't change and nothing is saved |
+| The save succeeds | Screen 3 shows "Saved to RouteLogic at HH:MM", and the pending counter drops by 1 |
+| The save fails (no signal) | A "Not saved" banner and "Retry" appear; answers stay on screen and the delivery stays pending. "Saved" is never shown |
+| The driver taps "Later" | The delivery stays *Compliance missing* in the list; partial answers are kept for this session, and the step timer pauses (it doesn't reset) |
+| The last pending delivery is saved | The list shows "All 12 deliveries complete, you're done" |
+| Compliance is saved for a closed delivery | *(Should 4)* Its "Compliance missing" badge on the Dispatch Board clears, with no added load time or steps |
+
+**Technical constraints (what not to build).**
+
+- No external APIs or network calls; the save and its failure are simulated, with a "weak signal" switch.
+- No login and no user accounts; one hard-coded driver and their 12 deliveries for today.
+- In-memory state only: one state object, the plain-JS equivalent of `useState`. No backend, database or `localStorage`.
+- One self-contained HTML file with inline CSS and JS and no libraries.
+
+#### 3. The logistics
+
+**Features out (from Won't have).**
+
+- Smart or AI pre-fill of the other compliance fields (B1b / B1x).
+- Approving several deliveries at once.
+- The compliance-incomplete push nudge (B6a ships separately).
+- Step progress indicator (B5, cut).
+- Any other change to Dispatch Board or Route Optimizer besides the badge.
+- Finance export or audit trail (B9).
+- Admins editing which checks make up compliance.
+- Fixing the mid-route crash from M2.
+- Rollout beyond the 3 pilot accounts.
+
+**Edge cases.**
+
+- **Weak or no signal at submit:** "Not saved", Retry, answers kept, delivery stays pending (FR6).
+- **Double tap on Complete:** the button is disabled during "Saving…", so only one record is created.
+- **Value missing from the delivery record:** the field is empty and labelled; the driver must type it in.
+- **Implausible edit (cost ≤0 or not a number):** inline error, no save.
+- **Driver leaves mid-screen ("Later"):** the delivery stays pending and the answers are kept for the session; the B6a nudge is out of scope here.
+- **App crash before saving:** unsaved answers are lost (the mid-route crash is out of scope). The delivery stays pending, so it's never silently counted as complete.
+- **Safety and hallucination guard:** pre-fill only *copies* values that exist in the delivery record. It never infers, estimates or generates a value, and an untouched pre-filled value is labelled as such for audit. "Saved" is only ever shown after a confirmed write.
+
+**Decision log.**
+
+1. **Pre-fill copies the delivery record and nothing more; no smart or AI pre-fill in v1.** This keeps the build inside a 2-engineer, 4-week pilot and protects the audit pass rate guardrail. Deriving values is B1b/B1x, and only once the pilot shows drivers trust pre-filled values.
+2. **Save confirmation is a Must, not polish.** M2 showed uploads fail silently on weak signal. Without a reliable "Saved / Not saved", a failed submit looks like success, the in-app completion % undercounts, and drivers go back to the Google Sheet as a backup. That's the workaround this feature exists to remove.
+
+**Evals.**
+
+| # | Type | Target | How it's checked |
+|---|---|---|---|
+| 1 | Accuracy (safety trigger) | 0 false "Saved" confirmations: 100% of "Saved" messages match a stored record | Prototype: submit 10 times with weak signal on and off; pilot: compare save logs with records daily. Any mismatch pauses the flag |
+| 2 | Time-on-task | Median compliance step ≤5 min in the pilot (baseline 11.3); in prototype tests, a driver completes one delivery unaided without asking for help | `compliance_step_seconds`; prototype step timer |
+| 3 | Pre-fill accuracy (guardrail) | Audit pass rate ≥ current; pre-filled values that fail the CS-lead spot-check stay ≤2% *(proposed threshold, no baseline in the exercise)* | Week-4 CS-lead spot-check of pilot records against the finance Google Sheet |
 
 ## Wireframes / prototype
 
 _A visual or interactive model of your proposed solution._
 
-_[screenshot or link to your prototype]_
+**Prototype:** [`04-roadmap/prototype.html`](prototype.html) (a single self-contained file; open it in any browser).
+
+It shows a driver closing a delivery, completing compliance on one screen with cost and invoice pre-filled, and getting a definite "Saved" or a "Not saved, retry" (use the "Weak signal" switch).
