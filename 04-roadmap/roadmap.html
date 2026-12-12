@@ -82,7 +82,7 @@
 <header>
   <div>
     <h1>RouteLogic Velocity · Now / Next / Later</h1>
-    <p class="sub">Persona: drivers. Primary metric: % of closed deliveries with compliance completed in-app (48% → 60–65%) and compliance step time (11.3 → ≤5 min). Guardrails: audit pass rate ≥ current; Dispatch Board / Route Optimizer task time +≤5%. Team: 2 eng + 1 designer + 1 CS lead, 4-week pilot on 3 accounts.</p>
+    <p class="sub">Persona: drivers. Primary metric: % of closed deliveries with compliance completed in-app (48% → 60–65%) and compliance step time (11.3 → ≤5 min). Guardrails: audit pass rate ≥ current; Dispatch Board / Route Optimizer task time +≤5%. Team: 2 eng + 1 designer + 1 CS lead. Build until launch, then a randomized pilot on 3 accounts (drivers split 50/50 into variant and control): early check at pilot week 4, checkpoint at pilot week 6, final decision 1 quarter after launch.</p>
   </div>
   <button class="toggle" id="themeToggle" type="button" aria-pressed="false">Switch to dark theme</button>
 </header>
@@ -99,19 +99,19 @@
 </section>
 
 <section class="panel" aria-label="Evidence note">
-  <p class="muted" style="margin-top:0">Evidence: the compliance problem comes from M3 data (funnel 71% → 48% at the compliance step, 11.3 vs 3.0 min, Compliance Checklist adoption 64%, Compliance CSAT 2.8). M2 interviews centre on mid-route crashes and the Mark Delivered flow; compliance was chosen because it is quantified and measurable inside a 4-week pilot. The backlog's B1 description cites a 14.6-min compliance step; scoring uses the M3 baseline of 11.3 min, which the primary metric tracks.</p>
+  <p class="muted" style="margin-top:0">Evidence: the compliance problem comes from M3 data (funnel 71% → 48% at the compliance step, 11.3 vs 3.0 min, Compliance Checklist adoption 64%, Compliance CSAT 2.8). M2 interviews centre on mid-route crashes and the Mark Delivered flow; compliance was chosen because it is quantified and shows first results by the week-4 readout. The backlog's B1 description cites a 14.6-min compliance step; scoring uses the M3 baseline of 11.3 min, which the primary metric tracks.</p>
 </section>
 
 <main>
   <div class="lanes">
     <section class="lane" data-lane="Now" aria-labelledby="h-now">
       <h2 id="h-now">Now <span class="count"></span></h2>
-      <p class="hint">This 4-week pilot · one major project v1 + one quick win</p>
+      <p class="hint">Build until launch, then a 1-quarter randomized pilot · one major project v1 + one quick win (held until after the pilot)</p>
       <div class="cards"></div>
     </section>
     <section class="lane" data-lane="Next" aria-labelledby="h-next">
       <h2 id="h-next">Next <span class="count"></span></h2>
-      <p class="hint">Next 1–2 cycles · scoped. No separate quick win: the only one (B6a) ships in Now and its rollout folds into B1.</p>
+      <p class="hint">Next 1–2 cycles · scoped. No separate quick win: the only one (B6a) is built in Now, tested after the B1a pilot, and its rollout folds into B1.</p>
       <div class="cards"></div>
     </section>
     <section class="lane" data-lane="Later" aria-labelledby="h-later">
@@ -134,17 +134,17 @@ const items = [
   { id:"B1a", feature:"One-Click Compliance Checklist v1", value:5, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Now",
     rationale:"Targets the step where M3 shows completion falling 71% → 48% (11.3 vs 3.0 min); the hypothesis itself.",
     metric:PRIMARY + " (both legs, directly). Guardrail watch: audit pass rate on pre-filled records.",
-    ships:"Single-screen compliance close-out replacing the current multi-screen flow; cost and invoice fields pre-filled from the delivery record and editable; feature-flagged for the 3 pilot accounts; instrumented for completion % and step time.",
-    done:"Live for all drivers in the 3 pilot accounts by end of week 2. Done at the week-4 readout: completion %, median step time, and a CS-lead audit spot-check against the finance Google Sheet." },
+    ships:"Single-screen compliance close-out replacing the current multi-screen flow; cost and invoice fields pre-filled from the delivery record and editable; feature-flagged for a random half of drivers in the 3 pilot accounts (the other half is the control group and keeps today's flow); completion % and step time are logged for both groups.",
+    done:"Build is done when B1a is live for the variant drivers in the 3 pilot accounts (pilot day 1). Early-check readout at end of pilot week 4: completion %, median step time, and a CS-lead audit spot-check against the finance Google Sheet. Final decision 1 quarter after launch." },
   { id:"B6a", feature:"Compliance-incomplete nudge (Driver Alerts v1)", value:4, effort:2, quadrant:"Quick Win", bucket:"20 Adjacent", lane:"Now",
-    rationale:"Catches deliveries closed without compliance at the moment of close-out, moving completion % directly; piloting it de-risks the B1 rollout.",
+    rationale:"Catches deliveries closed without compliance at the moment of close-out, moving completion % directly; held until after the B1a test, then tested on its own before joining the B1 rollout.",
     metric:"Primary: in-app compliance completion % (recovers skipped records). Guardrail watch: Dispatch Board task time ≤ +5%.",
     ships:"Push alert when a driver closes a delivery with compliance incomplete, deep-linking into the B1a screen. Compliance flags only; route-change alerts stay in B6c.",
-    done:"Firing in the 3 pilot accounts by end of week 3. Done when the week-4 readout reports alert → completed-compliance conversion and shows no Dispatch Board task-time regression. If B1a slips, B6a is cut first, not the instrumentation." },
+    done:"Built during Now but held off for all drivers until the B1a final readout, so the test measures B1a alone. After the readout it gets its own test on drivers who have B1a (alert → completed-compliance conversion; Dispatch Board task time ≤ +5%), and joins the B1 rollout only if it raises completion. If B1a slips, B6a is cut first, not the instrumentation." },
   { id:"B1", feature:"Compliance Checklist full rollout + nudge (absorbs B6)", value:5, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Next",
-    rationale:"Scale only if the pilot clears ≥60% completion and ≤5 min with audit pass rate held; rolls out the nudge B6a piloted.",
+    rationale:"Scale only if the pilot clears ≥60% completion and ≤5 min with audit pass rate held; adds the B6a nudge only if its own test shows it raises completion.",
     metric:PRIMARY + " across all accounts.",
-    scope:"Extend B1a to all accounts behind the pilot go/no-go thresholds, rolling out the B6a nudge in the same release, tuned on pilot conversion data." },
+    scope:"Extend B1a to all accounts behind the pilot go/no-go thresholds, adding the B6a nudge if its own test after the pilot shows it raises completion." },
   { id:"B1b", feature:"Smart pre-fill expansion (rules-based)", value:4, effort:4, quadrant:"Major Project", bucket:"70 Core", lane:"Next",
     rationale:"Closes the gap from ~5 min toward the 3.0-min benchmark once v1 proves drivers trust pre-filled values.",
     metric:"Primary: compliance step time ≤5 min → toward 3.0-min benchmark. Guardrail: audit pass rate.",
@@ -176,7 +176,7 @@ const items = [
     rationale:"Saves 6.8 min/day but on handoff, not compliance; would split a 2-engineer team away from B1a.",
     metric:"No link to compliance completion or step time." },
   { id:"B4", feature:"Mobile-First Coordinator Dashboard", value:2, effort:5, quadrant:"Time Sinker", bucket:"20 Adjacent", lane:"Cut",
-    rationale:"Wrong persona (coordinators) and Effort 5, a rebuild that cannot fit a 4-week pilot.",
+    rationale:"Wrong persona (coordinators) and Effort 5, a rebuild that would tie up the 2-engineer team far longer than B1a.",
     metric:"No link to the driver primary metric; risk to Dispatch Board guardrail." },
   { id:"B7", feature:"Contextual AI ETA Display", value:2, effort:3, quadrant:"Time Sinker", bucket:"10 Explore", lane:"Cut",
     rationale:"11% adoption shows low demand, and ETA has no path to compliance completion or time.",

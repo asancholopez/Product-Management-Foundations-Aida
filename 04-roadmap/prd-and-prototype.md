@@ -15,7 +15,7 @@
   5. Save in one action, with errors shown next to the field on the same screen.
   6. A visible "saved" confirmation on every submit, and a clear "not saved" plus "retry" if it fails. *My override:* the AI had this as a Should; I promoted it.
 
-  Launch conditions (kept outside the Must list): feature flag with drivers randomly split 50/50 into variant and control in the 3 pilot accounts, and per-delivery tracking of in-app completion and step time for both groups. My second override: I moved a compliance badge on the Dispatch Board from Won't to Should, so dispatchers can chase missing compliance before finance has to.
+  Launch conditions (kept outside the Must list): feature flag with drivers randomly split 50/50 into variant and control in the 3 pilot accounts, and per-delivery tracking of in-app completion and step time for both groups. My second override: I moved a compliance badge on the Dispatch Board from Won't to Should, so dispatchers can chase missing compliance before finance has to. The badge stays off during the A/B test, because dispatchers see both groups' deliveries.
 - **What I demoted from Must → Should/Won't, and why:** The test was: if I remove it, can the driver still complete compliance in the app in ≤5 min? If yes, it's not a Must.
   - **End-of-shift list of incomplete deliveries → Should.** Drivers can complete each delivery from close-out; the list only speeds up catching up.
   - **Marker on untouched pre-filled vs edited fields → Should.** It protects the audit guardrail, not the primary metric.
