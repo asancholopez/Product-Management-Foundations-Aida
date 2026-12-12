@@ -34,7 +34,7 @@
 
 ## Roadmap
 
-_RouteLogic Velocity · Persona: drivers · Primary metric: % of closed deliveries with compliance completed in-app (48% → 60–65%) and compliance step time (11.3 → ≤5 min) · Guardrails: audit pass rate ≥ current; Dispatch Board / Route Optimizer task time +≤5% · Team: 2 eng + 1 designer + 1 CS lead · Build until launch, then a pilot on 3 accounts: early check at pilot week 4, checkpoint at pilot week 6, final decision 1 quarter after launch._
+_RouteLogic Velocity · Persona: drivers · Primary metric: % of closed deliveries with compliance completed in-app (48% → 60–65%) and compliance step time (11.3 → ≤5 min) · Guardrails: audit pass rate ≥ current; Dispatch Board / Route Optimizer task time +≤5% · Team: 2 eng + 1 designer + 1 CS lead · Build until launch, then a randomized pilot on 3 accounts (drivers split 50/50 into variant and control): early check at pilot week 4, checkpoint at pilot week 6, final decision 1 quarter after launch._
 
 _Evidence note: the compliance problem comes from the M3 data (funnel drop 71% → 48% at the compliance step, 11.3 vs 3.0 min benchmark, Compliance Checklist adoption 64%, Compliance CSAT 2.8). The M2 interviews centre on mid-route crashes and the Mark Delivered flow; compliance was chosen because it is quantified and shows first results by the week-4 readout. The backlog's B1 description cites a 14.6-min compliance step; this roadmap scores against the M3 baseline of 11.3 min, which is the number the primary metric tracks._
 
@@ -61,14 +61,14 @@ _Quadrant rule: Value 4–5 = high; Effort 1–2 = low. Quick Win = high value /
 
 ### Now
 
-_Capacity: 2 eng + 1 designer + 1 CS lead. The build has no fixed length and ends when B1a and B6a launch together to the 3 pilot accounts. The pilot runs from launch until the end-of-quarter decision, with an early check at pilot week 4. One major project v1 + one quick win that moves the primary metric._
+_Capacity: 2 eng + 1 designer + 1 CS lead. The build has no fixed length and ends when B1a and B6a launch together to the variant drivers in the 3 pilot accounts. The pilot runs from launch until the end-of-quarter decision, with an early check at pilot week 4. One major project v1 + one quick win that moves the primary metric._
 
 - **B1a · One-Click Compliance Checklist v1 (Major Project, 70 Core)**
-  - **What ships:** a single-screen compliance close-out that replaces the current multi-screen flow, with cost and invoice fields pre-filled from the delivery record and editable by the driver; behind a feature flag for the 3 pilot accounts; instrumented for completion % and step time.
-  - **When it is done:** build is done when B1a is live for all drivers in the 3 pilot accounts (pilot day 1); early-check readout at end of pilot week 4 (see Decision timeline) showing completion %, median step time, and a CS-lead audit spot-check of pilot records against the finance Google Sheet.
+  - **What ships:** a single-screen compliance close-out that replaces the current multi-screen flow, with cost and invoice fields pre-filled from the delivery record and editable by the driver; behind a feature flag for a random half of drivers in the 3 pilot accounts (the other half is the control group and keeps today's flow); completion % and step time are logged for both groups.
+  - **When it is done:** build is done when B1a is live for the variant drivers in the 3 pilot accounts (pilot day 1); early-check readout at end of pilot week 4 (see Decision timeline) showing completion %, median step time, and a CS-lead audit spot-check of pilot records against the finance Google Sheet.
 - **B6a · Compliance-incomplete nudge (Quick Win, 20 Adjacent)**
   - **What ships:** a push alert sent when a driver closes a delivery with compliance incomplete, deep-linking straight into the B1a screen; compliance flags only (route-change alerts stay in B6c).
-  - **When it is done:** launches together with B1a on pilot day 1 in the 3 pilot accounts; done when the pilot week-4 readout reports alert → completed-compliance conversion and confirms no measurable increase in Dispatch Board task time (guardrail ≤ +5%). If B6a is not ready at launch, it does not join mid-pilot; it moves to the full B1 rollout. If B1a slips, B6a is the first thing cut, not the instrumentation.
+  - **When it is done:** launches together with B1a on pilot day 1 for variant drivers only (the nudge opens the B1a screen, which control drivers don't have); done when the pilot week-4 readout reports alert → completed-compliance conversion and confirms no measurable increase in Dispatch Board task time (guardrail ≤ +5%). If B6a is not ready at launch, it does not join mid-pilot; it moves to the full B1 rollout. If B1a slips, B6a is the first thing cut, not the instrumentation.
 
 ### Next
 
@@ -127,6 +127,8 @@ _The key elements of your simplified PRD._
 | Primary (time) | Median compliance step time (screen open → saved) | 11.3 min → ≤5 min | Same rule as above |
 | Guardrail | Compliance record accuracy: audit pass rate | ≥ current rate (baseline not given in the exercise; set it from the pilot week-1 CS-lead spot-check) | Any drop: pause the flag and review pre-fill |
 
+**Comparison:** every metric is measured for variant and control drivers in the same 3 accounts over the same period, and results are read as variant vs control.
+
 **Decision timeline.**
 - **Pilot week 4, early check** (4 weeks of live data). Confirm tracking works: completion %, step time and save failures are logged for every delivery. Confirm guardrails hold: the CS-lead audit spot-check passes, and Dispatch Board / Route Optimizer task time is up by no more than 5%. Stop the pilot early only if a guardrail breaks or completion is still at or below the 48% baseline. Otherwise keep it running: 4 weeks of data is too little for the final call.
 - **Pilot week 6 checkpoint.** If completion has not moved above 52%, revisit the full design of the workflow and iterate.
@@ -166,8 +168,8 @@ _The key elements of your simplified PRD._
 4. **FR4. One tap per check:** each check is answered with 1 tap (Yes or No).
 5. **FR5. One action to complete:** a single "Complete compliance" button. A missing or invalid field shows an inline error under that field on the same screen, with 0 new screens.
 6. **FR6. Saved means saved:** "Saved" is shown only after the record is stored. A failure shows "Not saved" plus "Retry", keeps every answer, and allows 0 false "Saved" confirmations. The button is disabled while saving, so a double tap creates one record.
-7. **FR7. Instrumentation:** every delivery logs `compliance_completed_in_app` (true/false) and `compliance_step_seconds`. Step time adds up the time across every visit to the compliance screen, from first open to the confirmed save, so it doesn't restart after "Later" or a failed save. It also logs `save_failures` (count).
-8. **FR8. Flag:** the feature is on only for the 3 pilot accounts.
+7. **FR7. Instrumentation:** every delivery in both groups (variant and control) logs `compliance_completed_in_app` (true/false) and `compliance_step_seconds`, plus which group the driver is in. Step time adds up the time across every visit to the compliance screen, from first open to the confirmed save, so it doesn't restart after "Later" or a failed save. It also logs `save_failures` (count).
+8. **FR8. Flag and randomization:** within the 3 pilot accounts, each driver is randomly assigned 50/50 to variant (feature on) or control (today's flow). Assignment is fixed for the whole pilot. Outside the 3 pilot accounts the feature is off.
 
 **Smart behaviors.**
 
