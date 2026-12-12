@@ -34,7 +34,7 @@
 
 ## Roadmap
 
-_RouteLogic Velocity · Persona: drivers · Primary metric: % of closed deliveries with compliance completed in-app (48% → 60–65%) and compliance step time (11.3 → ≤5 min) · Guardrails: audit pass rate ≥ current; Dispatch Board / Route Optimizer task time +≤5% · Team: 2 eng + 1 designer + 1 CS lead · Pilot on 3 accounts: live by week 2, early check at week 4, checkpoint at week 6, final decision after 1 quarter._
+_RouteLogic Velocity · Persona: drivers · Primary metric: % of closed deliveries with compliance completed in-app (48% → 60–65%) and compliance step time (11.3 → ≤5 min) · Guardrails: audit pass rate ≥ current; Dispatch Board / Route Optimizer task time +≤5% · Team: 2 eng + 1 designer + 1 CS lead · Build until launch, then a pilot on 3 accounts: early check at pilot week 4, checkpoint at pilot week 6, final decision 1 quarter after launch._
 
 _Evidence note: the compliance problem comes from the M3 data (funnel drop 71% → 48% at the compliance step, 11.3 vs 3.0 min benchmark, Compliance Checklist adoption 64%, Compliance CSAT 2.8). The M2 interviews centre on mid-route crashes and the Mark Delivered flow; compliance was chosen because it is quantified and shows first results by the week-4 readout. The backlog's B1 description cites a 14.6-min compliance step; this roadmap scores against the M3 baseline of 11.3 min, which is the number the primary metric tracks._
 
@@ -53,7 +53,7 @@ _Evidence note: the compliance problem comes from the M3 data (funnel drop 71% �
 | B5 | Step Progress Indicator | 3 | 1 | Fill-In | 70 Core | Cut | B1a collapses the compliance flow to one screen, so a progress bar has nothing left to guide. |
 | B2 | Smart Daily Report Auto-Fill | 3 | 4 | Time Sinker | 10 Explore | Cut | Daily report is not the moment of misery; AI-generated records add audit-accuracy risk to the guardrail. |
 | B3 | Shift Handoff Wizard | 3 | 3 | Time Sinker | 70 Core | Cut | Saves 6.8 min/day but on handoff, not compliance; would split a 2-engineer team. |
-| B4 | Mobile-First Coordinator Dashboard | 2 | 5 | Time Sinker | 20 Adjacent | Cut | Coordinator persona and a full platform rebuild; exceeds the 4-week pilot many times over. |
+| B4 | Mobile-First Coordinator Dashboard | 2 | 5 | Time Sinker | 20 Adjacent | Cut | Coordinator persona and a full platform rebuild; at Effort 5 it would tie up the 2-engineer team far longer than B1a. |
 | B7 | Contextual AI ETA Display | 2 | 3 | Time Sinker | 10 Explore | Cut | 11% adoption signals low pull; ETA does not touch compliance completion or time. |
 | B8 | Fleet Analytics Manager View | 2 | 4 | Time Sinker | 20 Adjacent | Cut | Exec persona; does nothing for drivers' close-out friction. |
 
@@ -61,14 +61,14 @@ _Quadrant rule: Value 4–5 = high; Effort 1–2 = low. Quick Win = high value /
 
 ### Now
 
-_Capacity: 2 eng + 1 designer + 1 CS lead, 4 weeks to build, launch and first readout on 3 accounts; the pilot then keeps running until the end-of-quarter decision. One major project v1 + one quick win that moves the primary metric._
+_Capacity: 2 eng + 1 designer + 1 CS lead. The build has no fixed length and ends when B1a and B6a launch together to the 3 pilot accounts. The pilot runs from launch until the end-of-quarter decision, with an early check at pilot week 4. One major project v1 + one quick win that moves the primary metric._
 
 - **B1a · One-Click Compliance Checklist v1 (Major Project, 70 Core)**
   - **What ships:** a single-screen compliance close-out that replaces the current multi-screen flow, with cost and invoice fields pre-filled from the delivery record and editable by the driver; behind a feature flag for the 3 pilot accounts; instrumented for completion % and step time.
-  - **When it is done:** live for all drivers in the 3 pilot accounts by end of week 2 (design week 1, build weeks 1–2); early-check readout at end of week 4 (see Decision timeline) showing completion %, median step time, and a CS-lead audit spot-check of pilot records against the finance Google Sheet.
+  - **When it is done:** build is done when B1a is live for all drivers in the 3 pilot accounts (pilot day 1); early-check readout at end of pilot week 4 (see Decision timeline) showing completion %, median step time, and a CS-lead audit spot-check of pilot records against the finance Google Sheet.
 - **B6a · Compliance-incomplete nudge (Quick Win, 20 Adjacent)**
   - **What ships:** a push alert sent when a driver closes a delivery with compliance incomplete, deep-linking straight into the B1a screen; compliance flags only (route-change alerts stay in B6c).
-  - **When it is done:** firing in the 3 pilot accounts by end of week 3; done when the week-4 readout reports alert → completed-compliance conversion and confirms no measurable increase in Dispatch Board task time (guardrail ≤ +5%). If B1a slips, B6a is the first thing cut, not the instrumentation.
+  - **When it is done:** launches together with B1a on pilot day 1 in the 3 pilot accounts; done when the pilot week-4 readout reports alert → completed-compliance conversion and confirms no measurable increase in Dispatch Board task time (guardrail ≤ +5%). If B6a is not ready at launch, it does not join mid-pilot; it moves to the full B1 rollout. If B1a slips, B6a is the first thing cut, not the instrumentation.
 
 ### Next
 
@@ -91,7 +91,7 @@ _There is no separate quick win in Next: the backlog's only Quick Win (B6a) ship
 | B5 | Step Progress Indicator | Fill-In, cut by product decision: B1a collapses the compliance flow to a single screen, so a progress indicator guides nothing on the metric path, and touching the dispatch workflow risks the Dispatch Board task-time guardrail. |
 | B2 | Smart Daily Report Auto-Fill | Time Sinker: reporting is not the driver's moment of misery, and AI-written records put the audit-accuracy guardrail at risk with no baseline to detect it. |
 | B3 | Shift Handoff Wizard | Time Sinker: real time savings (6.8 min/day) but on handoff, not compliance; building it would split a 2-engineer team away from B1a. |
-| B4 | Mobile-First Coordinator Dashboard | Time Sinker: wrong persona (coordinators) and Effort 5, a rebuild that cannot fit a 4-week pilot. |
+| B4 | Mobile-First Coordinator Dashboard | Time Sinker: wrong persona (coordinators) and Effort 5, a rebuild that would tie up the 2-engineer team far longer than B1a. |
 | B7 | Contextual AI ETA Display | Time Sinker: 11% adoption shows low demand, and ETA has no path to compliance completion or time. |
 | B8 | Fleet Analytics Manager View | Time Sinker: exec persona; adds nothing to driver close-out and competes for the same 2 engineers. |
 
@@ -125,12 +125,12 @@ _The key elements of your simplified PRD._
 |---|---|---|---|
 | Primary | % of closed deliveries with compliance completed in the app | 48% → 60–65% | ≥60% and ≤5 min: scale (B1) · 52–60%: iterate · <52% or any accuracy drop: kill/pivot |
 | Primary (time) | Median compliance step time (screen open → saved) | 11.3 min → ≤5 min | Same rule as above |
-| Guardrail | Compliance record accuracy: audit pass rate | ≥ current rate (baseline not given in the exercise; set it from the week-1 CS-lead spot-check) | Any drop: pause the flag and review pre-fill |
+| Guardrail | Compliance record accuracy: audit pass rate | ≥ current rate (baseline not given in the exercise; set it from the pilot week-1 CS-lead spot-check) | Any drop: pause the flag and review pre-fill |
 
 **Decision timeline.**
-- **Week 4, early check** (about 2 weeks of live data). Confirm tracking works: completion %, step time and save failures are logged for every delivery. Confirm guardrails hold: the CS-lead audit spot-check passes, and Dispatch Board / Route Optimizer task time is up by no more than 5%. Stop the pilot early only if a guardrail breaks or completion is still at or below the 48% baseline. Otherwise keep it running: 2 weeks of data is too little for the final call.
-- **Week 6 checkpoint.** If completion has not moved above 52%, revisit the full design of the workflow and iterate.
-- **End of quarter, final decision.** Apply the rule in the table above: ≥60% and ≤5 min → scale (B1); 52–60% → iterate; <52% or any accuracy drop → kill/pivot.
+- **Pilot week 4, early check** (4 weeks of live data). Confirm tracking works: completion %, step time and save failures are logged for every delivery. Confirm guardrails hold: the CS-lead audit spot-check passes, and Dispatch Board / Route Optimizer task time is up by no more than 5%. Stop the pilot early only if a guardrail breaks or completion is still at or below the 48% baseline. Otherwise keep it running: 4 weeks of data is too little for the final call.
+- **Pilot week 6 checkpoint.** If completion has not moved above 52%, revisit the full design of the workflow and iterate.
+- **End of quarter (counted from launch), final decision.** Apply the rule in the table above: ≥60% and ≤5 min → scale (B1); 52–60% → iterate; <52% or any accuracy drop → kill/pivot.
 
 #### 2. The details
 
@@ -216,7 +216,7 @@ _The key elements of your simplified PRD._
 
 **Decision log.**
 
-1. **Pre-fill copies the delivery record and nothing more; no smart or AI pre-fill in v1.** This keeps the build inside a 2-engineer, 4-week pilot and protects the audit pass rate guardrail. Deriving values is B1b/B1x, and only once the pilot shows drivers trust pre-filled values.
+1. **Pre-fill copies the delivery record and nothing more; no smart or AI pre-fill in v1.** This keeps the build small enough for 2 engineers and protects the audit pass rate guardrail. Deriving values is B1b/B1x, and only once the pilot shows drivers trust pre-filled values.
 2. **Save confirmation is a Must, not polish.** M2 showed uploads fail silently on weak signal. Without a reliable "Saved / Not saved", a failed submit looks like success, the in-app completion % undercounts, and drivers go back to the Google Sheet as a backup. That's the workaround this feature exists to remove.
 
 **Evals.**
