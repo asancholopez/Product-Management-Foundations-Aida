@@ -43,8 +43,8 @@ _Evidence note: the compliance problem comes from the M3 data (funnel drop 71% �
 | ID | Feature | Value (1–5) | Effort (1–5) | Quadrant | Bucket | Lane | Rationale |
 |---|---|---|---|---|---|---|---|
 | B1a | One-Click Compliance Checklist v1 (single screen, pre-filled cost/invoice fields, 3 pilot accounts) | 5 | 4 | Major Project | 70 Core | Now | Targets the step where M3 shows completion falling 71% → 48% (11.3 vs 3.0 min); the hypothesis itself. |
-| B6a | Driver Alert Notifications v1: compliance-incomplete nudge (push deep-link into B1a screen) | 4 | 2 | Quick Win | 20 Adjacent | Now | Catches deliveries closed without compliance at the moment of close-out, moving completion % directly; piloting it de-risks the B1 rollout. |
-| B1 | One-Click Compliance Checklist, full rollout (all accounts) + compliance-incomplete nudge (absorbs B6) | 5 | 4 | Major Project | 70 Core | Next | Scale only if pilot clears ≥60% completion and ≤5 min with audit pass rate held; rolls out the nudge B6a piloted. |
+| B6a | Driver Alert Notifications v1: compliance-incomplete nudge (push deep-link into B1a screen) | 4 | 2 | Quick Win | 20 Adjacent | Now | Catches deliveries closed without compliance at the moment of close-out, moving completion % directly; held until after the B1a test, then tested on its own before joining the B1 rollout. |
+| B1 | One-Click Compliance Checklist, full rollout (all accounts) + compliance-incomplete nudge (absorbs B6) | 5 | 4 | Major Project | 70 Core | Next | Scale only if pilot clears ≥60% completion and ≤5 min with audit pass rate held; adds the B6a nudge only if its own test shows it raises completion. |
 | B1b | Smart pre-fill expansion (rules-based: auto-derive remaining compliance fields from route/invoice data) | 4 | 4 | Major Project | 70 Core | Next | Closes the gap from ~5 min toward the 3.0-min benchmark once v1 proves drivers trust pre-filled values. |
 | B1x | AI-assisted pre-fill: time-boxed offline feasibility test on pilot data (Explore split of B1b) | 3 | 2 | Fill-In | 10 Explore | Later | Unproven bet: could close the gap to the 3.0-min benchmark, but no evidence yet that AI-filled fields pass audit. |
 | B6c | Driver Alert Notifications: route-change alerts | 3 | 2 | Fill-In | 20 Adjacent | Later | Useful to drivers but does not move compliance completion or time. |
@@ -61,21 +61,21 @@ _Quadrant rule: Value 4–5 = high; Effort 1–2 = low. Quick Win = high value /
 
 ### Now
 
-_Capacity: 2 eng + 1 designer + 1 CS lead. The build has no fixed length and ends when B1a and B6a launch together to the variant drivers in the 3 pilot accounts. The pilot runs from launch until the end-of-quarter decision, with an early check at pilot week 4. One major project v1 + one quick win that moves the primary metric._
+_Capacity: 2 eng + 1 designer + 1 CS lead. The build has no fixed length and ends when B1a launches to the variant drivers in the 3 pilot accounts. B6a is built in the same period but stays off until after the final readout. The pilot runs from launch until the end-of-quarter decision, with an early check at pilot week 4. One major project v1 + one quick win that moves the primary metric._
 
 - **B1a · One-Click Compliance Checklist v1 (Major Project, 70 Core)**
   - **What ships:** a single-screen compliance close-out that replaces the current multi-screen flow, with cost and invoice fields pre-filled from the delivery record and editable by the driver; behind a feature flag for a random half of drivers in the 3 pilot accounts (the other half is the control group and keeps today's flow); completion % and step time are logged for both groups.
   - **When it is done:** build is done when B1a is live for the variant drivers in the 3 pilot accounts (pilot day 1); early-check readout at end of pilot week 4 (see Decision timeline) showing completion %, median step time, and a CS-lead audit spot-check of pilot records against the finance Google Sheet.
 - **B6a · Compliance-incomplete nudge (Quick Win, 20 Adjacent)**
   - **What ships:** a push alert sent when a driver closes a delivery with compliance incomplete, deep-linking straight into the B1a screen; compliance flags only (route-change alerts stay in B6c).
-  - **When it is done:** launches together with B1a on pilot day 1 for variant drivers only (the nudge opens the B1a screen, which control drivers don't have); done when the pilot week-4 readout reports alert → completed-compliance conversion and confirms no measurable increase in Dispatch Board task time (guardrail ≤ +5%). If B6a is not ready at launch, it does not join mid-pilot; it moves to the full B1 rollout. If B1a slips, B6a is the first thing cut, not the instrumentation.
+  - **When it is done:** built during Now but held off for all drivers until the B1a final readout, so the test measures B1a alone. After the readout it gets its own test on drivers who have B1a (alert → completed-compliance conversion; Dispatch Board task time ≤ +5%), and joins the B1 rollout only if it raises completion. If B1a slips, B6a is the first thing cut, not the instrumentation.
 
 ### Next
 
-- **B1 · Compliance Checklist full rollout (absorbs B6):** extend B1a to all accounts if the pilot clears ≥60% completion and ≤5 min with audit pass rate held, rolling out the B6a nudge in the same release, tuned on pilot conversion data.
+- **B1 · Compliance Checklist full rollout (absorbs B6):** extend B1a to all accounts if the pilot clears ≥60% completion and ≤5 min with audit pass rate held, adding the B6a nudge if its own test after the pilot shows it raises completion.
 - **B1b · Smart pre-fill expansion:** auto-derive the remaining compliance fields from route and invoice data (rules-based) to push step time toward the 3.0-min benchmark.
 
-_There is no separate quick win in Next: the backlog's only Quick Win (B6a) ships in Now and its rollout is folded into B1._
+_There is no separate quick win in Next: the backlog's only Quick Win (B6a) is built in Now, tested after the B1a pilot, and its rollout is folded into B1._
 
 ### Later
 
@@ -183,7 +183,7 @@ _The key elements of your simplified PRD._
 | The save fails (no signal) | A "Not saved" banner and "Retry" appear; answers stay on screen and the delivery stays pending. "Saved" is never shown |
 | The driver taps "Later" | The delivery stays *Compliance missing* in the list; partial answers are kept for this session, and the step timer pauses (it doesn't reset) |
 | The last pending delivery is saved | The list shows "All 12 deliveries complete, you're done" |
-| Compliance is saved for a closed delivery | *(Should 4)* Its "Compliance missing" badge on the Dispatch Board clears, with no added load time or steps |
+| Compliance is saved for a closed delivery | *(Should 4)* Its "Compliance missing" badge on the Dispatch Board clears, with no added load time or steps. Off during the A/B test (dispatchers see both groups); switched on after the final readout. |
 
 **Technical constraints (what not to build).**
 
@@ -198,9 +198,9 @@ _The key elements of your simplified PRD._
 
 - Smart or AI pre-fill of the other compliance fields (B1b / B1x).
 - Approving several deliveries at once.
-- The compliance-incomplete push nudge (B6a ships separately).
+- The compliance-incomplete push nudge (B6a is held until after the A/B test).
 - Step progress indicator (B5, cut).
-- Any other change to Dispatch Board or Route Optimizer besides the badge.
+- Any other change to Dispatch Board or Route Optimizer besides the badge (which stays off during the A/B test).
 - Finance export or audit trail (B9).
 - Admins editing which checks make up compliance.
 - Fixing the mid-route crash from M2.
