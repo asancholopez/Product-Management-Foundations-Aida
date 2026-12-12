@@ -8,9 +8,9 @@
 
 ### Your strategic anchors
 
-- **Persona (M2), who are you solving for?:** Dispatch drivers
+- **Persona (M2), who are you solving for?:** Drivers
 - **Primary success metric (M3), your leading indicator:** Percentage of closed deliveries with compliance checks completed in the app. Baseline 48% → target ~60–65%. Plus time to complete the compliance step: 11.3 → ≤5 min.
-- **Moment of misery (M2), the specific friction blocking the goal:** Percentage of closed deliveries with compliance checks completed in the app. Baseline 48% → target ~60–65%. Plus time to complete the compliance step: 11.3 → ≤5 min.
+- **Moment of misery (M2), the specific friction blocking the goal:** At end of shift, drivers closing many deliveries skip the compliance, cost and invoice fields because each takes 3 extra screens, then re-enter them in a Google Sheet that finance reconciles by hand.
 - **Guardrail metric (M3), what must not drop or break:** Compliance record accuracy: audit pass rate is equal or higher than current rate. We do not have such number in the exercise. Completion time on core dispatch flows (Dispatch Board, Route Optimizer): Dispatch Board / Route Optimizer task time does not increase more than 5%.
 
 ### Scan the backlog & set a human baseline
