@@ -25,9 +25,9 @@
 | Check start rate (share of deliveries with a check started) | ≈38% | ≈62% | Day 14 after launch |
 | Completion rate, 10 renewal accounts | per account | ≥53% | Day 14 after launch |
 | Drivers who used one-click at least once (leading) | 0% | ≥20% | Day 3 |
-| Median time to complete a check (leading) | [X] s | ≤10 s | Day 3 |
+| Median time to complete a check (leading) | 35 s | ≤10 s | Day 3 |
 | Guardrail: delivery close time | current | rises no more than 5% | Days 1–14 |
-| Guardrail: flagged-check rate | [X]% | stays ≥50% of baseline | Days 1–14 |
+| Guardrail: flagged-check rate | 48% | stays ≥50% of baseline | Days 1–14 |
 | Guardrail: feature support tickets | 0 | <35 in total, ≤10 a day | Days 1–14 |
 
 ---
