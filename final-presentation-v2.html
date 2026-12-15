@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteLogic, Product Management Foundations Final Project</title>
+<style>
+:root{
+  --bg:#071328;--panel:rgba(22,42,70,.50);--panel2:rgba(255,255,255,.035);
+  --line:rgba(34,211,238,.22);--rule:rgba(255,255,255,.08);
+  --cyan:#22d3ee;--text:#fff;--muted:rgba(255,255,255,.64);--soft:rgba(255,255,255,.86);
+  --amber:#f5b942;--red:#f87171;--green:#34d399;--violet:#a78bfa;--blue:#60a5fa
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 20% 0%,rgba(34,211,238,.10),transparent 65%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(167,139,250,.07),transparent 60%);pointer-events:none;z-index:-1}
+a{color:var(--cyan)}
+strong{font-weight:750}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:var(--soft)}
+
+/* Slide frame */
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;align-items:center;padding:56px 64px 64px;position:relative}
+.wrap{width:100%;max-width:1200px;margin:0 auto}
+.head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tag{display:inline-block;border:1.5px solid var(--cyan);color:var(--cyan);background:rgba(34,211,238,.06);border-radius:999px;padding:5px 14px;font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.2vw,38px);font-weight:850;line-height:1.1}
+.sub{color:var(--muted);font-size:16.5px;margin:10px 0 24px}
+.slide-no{position:absolute;right:28px;bottom:20px;font-size:12px;color:rgba(255,255,255,.4);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+
+/* Building blocks */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 26px}
+.stack>*+*{margin-top:16px}
+.label{color:var(--cyan);font-size:11.5px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+.label.mt{margin-top:20px}
+.callout{border-left:4px solid var(--cyan);background:linear-gradient(90deg,rgba(34,211,238,.12),rgba(34,211,238,.03));border-radius:10px;padding:14px 20px}
+.callout .k{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.callout p{margin:0;font-size:17.5px;font-weight:650;line-height:1.45}
+p{margin:0}
+.txt{color:var(--soft);font-size:15px}
+.txt+.txt{margin-top:8px}
+.note{color:var(--muted);font-size:13px;margin-top:14px;line-height:1.5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.g-6040{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;padding:0 12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.k{color:#fff;font-weight:650;white-space:nowrap}
+tr.hot td{background:rgba(248,113,113,.06)}
+tr.hot td.k{font-weight:800}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Pills */
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:750;border:1px solid;white-space:nowrap;line-height:1.4}
+.amber{color:var(--amber);border-color:rgba(245,185,66,.55);background:rgba(245,185,66,.08)}
+.red{color:var(--red);border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.08)}
+.green{color:var(--green);border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08)}
+.cyan{color:var(--cyan);border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.08)}
+.violet{color:var(--violet);border-color:rgba(167,139,250,.55);background:rgba(167,139,250,.08)}
+.grey{color:var(--muted);border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+
+/* Stats */
+.stat{background:var(--panel2);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.stat .v{font-size:26px;font-weight:850;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:15px;color:var(--muted);font-weight:650}
+.stat .d{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4}
+
+/* Quotes */
+.quote{border-left:3px solid var(--cyan);background:var(--panel2);border-radius:10px;padding:14px 18px}
+.quote p{font-style:italic;font-size:15px;color:#fff}
+.quote .src{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+
+/* Lists */
+.list{list-style:none;margin:0;padding:0}
+.list li{position:relative;padding:7px 0 7px 18px;color:var(--soft);font-size:14.5px;border-bottom:1px solid var(--rule)}
+.list li:last-child{border-bottom:0}
+.list li::before{content:'';position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.list li b{color:#fff}
+
+/* Lanes */
+.lane{background:var(--panel2);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:14px;padding:16px 18px}
+.lane h3{font-size:12px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin-bottom:10px;display:flex;justify-content:space-between}
+.item{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--soft)}
+.item:last-child{border-bottom:0}
+.item b{color:#fff;margin-right:4px}
+.item .m{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.lane.cut .item{color:var(--muted)}
+.lane.cut .item b{color:rgba(255,255,255,.75);text-decoration:line-through;text-decoration-color:rgba(248,113,113,.6)}
+
+/* Timeline */
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;position:relative;margin-top:4px}
+.tl::before{content:'';position:absolute;left:8px;right:8px;top:7px;height:2px;background:linear-gradient(90deg,var(--cyan),rgba(167,139,250,.7))}
+.step{position:relative;padding:26px 14px 0 0}
+.step::before{content:'';position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
+.step .w{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+.step p{color:var(--soft);font-size:13.5px;margin-top:4px;line-height:1.45}
+
+/* Arms */
+.arm{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:var(--panel2)}
+.arm .t{font-weight:800;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* Decision rows */
+.rule{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--soft)}
+.rule:last-child{border-bottom:0}
+.rule>.pill{justify-self:start}
+
+/* Title slide */
+.s-title{justify-content:center;text-align:center}
+.s-title .wrap{max-width:900px}
+.s-title .tag{margin-bottom:28px}
+.s-title h1{font-size:clamp(60px,10vw,128px);font-weight:900;line-height:1;letter-spacing:-.04em;background:linear-gradient(135deg,#fff 20%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-title .one{font-size:22px;color:var(--soft);margin:22px 0 8px;font-weight:600}
+.s-title .who{color:var(--muted);margin-bottom:34px}
+.cta{display:inline-block;background:var(--cyan);color:#071328;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:800;font-size:15px}
+.agenda{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:44px}
+
+/* Insights */
+.in h3{font-size:19px;font-weight:800;line-height:1.3;margin-bottom:12px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
+
+/* Nav */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));z-index:10;transition:width .2s}
+.nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:10}
+.nav a{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);transition:all .2s}
+.nav a.on{background:var(--cyan);transform:scale(1.35)}
+
+@media(max-width:1000px){
+  .slide{padding:48px 22px 56px}
+  .g2,.g3,.g4,.g5,.g-6040{grid-template-columns:1fr}
+  .tl{grid-auto-flow:row}.tl::before{display:none}
+  .nav{display:none}
+  td.k,th{white-space:normal}
+}
+@media print{
+  html{scroll-snap-type:none}.nav,.progress{display:none}
+  .slide{min-height:auto;break-after:page}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<nav class="nav" aria-label="Slides"></nav>
+<main>
+
+<!-- ============ TITLE ============ -->
+<section class="slide s-title">
+  <div class="wrap">
+    <span class="tag">Product Management Foundations &middot; Final Project</span>
+    <h1>RouteLogic</h1>
+    <p class="one">One-click compliance checks for fleet drivers</p>
+    <p class="who">Aída Sancho Lopez</p>
+    <a class="cta" href="https://github.com/asancholopez/Product-Management-Foundations-Aida" target="_blank" rel="noopener">View the repo &rarr;</a>
+    <div class="agenda">
+      <span class="pill grey">M1 &middot; Problem &amp; value</span>
+      <span class="pill grey">M2 &middot; Journey</span>
+      <span class="pill grey">M3 &middot; Hypothesis</span>
+      <span class="pill grey">M4 &middot; Roadmap &amp; PRD</span>
+      <span class="pill grey">M5 &middot; Experiment</span>
+      <span class="pill grey">M6 &middot; Launch</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M1 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 1</span><h2>Problem hook &amp; value proposition</h2></div>
+    <p class="sub">Why RouteLogic must act now, and the value it promises drivers.</p>
+
+    <div class="stack">
+      <div class="callout">
+        <div class="k">Problem hook</div>
+        <p>We must stop mid-market fleets from churning to leaner tools by removing the unnecessary steps that slow fleet drivers' daily delivery close-out.</p>
+      </div>
+
+      <div class="g3">
+        <div class="card">
+          <div class="label">Strategic crisis</div>
+          <p class="txt">If nothing changes for 12 months, the company will lose customers to competitors offering streamlined solutions that are easy to adopt and use.</p>
+          <p class="txt">The more complex the platform becomes to handle, the less value it delivers.</p>
+        </div>
+        <div class="card">
+          <div class="label">Moment of misery</div>
+          <p class="txt">At end of shift, drivers closing many deliveries skip the compliance, cost and invoice fields because each takes <strong>3 extra screens</strong>, then re-enter them in a <strong>Google Sheet</strong> that finance reconciles by hand.</p>
+        </div>
+        <div class="card">
+          <div class="label">Value proposition</div>
+          <p class="txt">For drivers, we will restore fast execution on core tasks (e.g. closing deliveries) while keeping enterprise compliance lightweight, because operational slowdown is driving daily users off the platform and putting core revenue at risk.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Why it can't wait</div>
+        <div class="g-6040">
+          <div class="quote">
+            <p>&ldquo;An administrative burden that slows their most time-sensitive work.&rdquo;</p>
+            <div class="src">Largest enterprise account &middot; actively trialing a leaner competitor</div>
+          </div>
+          <div class="stat">
+            <div class="v">95%</div>
+            <div class="d">of customers rely on RouteLogic daily, while the features adding the friction serve only a few. A systemic problem for frontline users, not an edge case.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M2 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 2</span><h2>Competitive analysis &amp; journey map</h2></div>
+    <p class="sub">Who the driver is, where their day breaks today, and what the research says.</p>
+
+    <div class="stack">
+      <div class="card">
+        <div class="label">Persona</div>
+        <div class="callout">
+          <div class="k">Experienced drivers on long routes</div>
+          <p>Using Android phones. Goal: finish every stop quickly and leave a delivery record they don't have to double-check.</p>
+        </div>
+
+        <div class="label mt">Where the day breaks today</div>
+        <table>
+          <thead><tr><th>Stage</th><th>What happens</th><th>Status</th><th>Pain</th></tr></thead>
+          <tbody>
+            <tr><td class="k">1. Before shift</td><td>Copies the stop list onto a paper manifest in case the app fails</td><td><span class="pill amber">Workaround</span></td><td>Paper backup</td></tr>
+            <tr><td class="k">2. At each stop</td><td>Skips the three-screen &ldquo;Mark delivered&rdquo; flow and texts the dispatcher instead</td><td><span class="pill amber">Workaround</span></td><td>3-screen flow</td></tr>
+            <tr><td class="k">3. Proof of delivery</td><td>Retakes the photo up to three times; uploads fail silently on weak signal</td><td><span class="pill amber">Workaround</span></td><td>Silent upload failures</td></tr>
+            <tr class="hot"><td class="k">4. Around stop 40</td><td>The app crashes and the rest of the route disappears; ~20 min on the phone rebuilding it by voice</td><td><span class="pill red">Broken</span></td><td>Mid-route crash</td></tr>
+            <tr><td class="k">5. End of route</td><td>Finishes the day from paper and messages, outside the app</td><td><span class="pill grey">Off-app</span></td><td>WhatsApp, SMS, calls</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Stage 4 is the core frustration. It hits the most experienced drivers hardest, because they run the longest routes. Full map: <code>02-discovery/journey-map.html</code></p>
+      </div>
+
+      <div class="card">
+        <div class="label">Research evidence</div>
+        <div class="g3">
+          <div class="quote"><p>5 of 7 focus-group drivers keep a paper manifest specifically in case the app fails.</p><div class="src">Focus group</div></div>
+          <div class="quote"><p>&ldquo;The real system.&rdquo;</p><div class="src">A dispatcher, on the drivers' WhatsApp group</div></div>
+          <div class="quote"><p>&ldquo;Mark delivered&rdquo; is the top frontline complaint and has pushed drivers to text dispatchers instead.</p><div class="src">Frontline feedback</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M3 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 3</span><h2>Data-backed hypothesis</h2></div>
+    <p class="sub">The problem isn't too many tools. It's too many clicks inside one core flow.</p>
+
+    <div class="stack">
+      <div class="g5">
+        <div class="stat"><div class="v">71% → 48%</div><div class="d">Funnel drop at the compliance step</div></div>
+        <div class="stat"><div class="v">11.3 <small>vs 3.0 min</small></div><div class="d">Compliance step vs best-in-class benchmark</div></div>
+        <div class="stat"><div class="v">64%</div><div class="d">Compliance Checklist adoption, lowest of the core features</div></div>
+        <div class="stat"><div class="v">2.8</div><div class="d">Compliance CSAT</div></div>
+        <div class="stat"><div class="v">+18 → 0.2</div><div class="d">NPS over the last two years</div></div>
+      </div>
+
+      <div class="callout">
+        <div class="k">Hypothesis</div>
+        <p>We believe that cutting the compliance close-out flow to a single screen for drivers will raise in-app compliance completion from 48% to 60%+ and median completion time to ≤5 min, while protecting compliance record accuracy and core dispatch-flow speed.</p>
+      </div>
+
+      <div class="g-6040">
+        <div class="card">
+          <div class="label">Success metrics</div>
+          <table>
+            <thead><tr><th>Type</th><th>Metric</th><th>Baseline → target</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill cyan">Primary</span></td><td>Closed deliveries with compliance completed in the app</td><td class="num">48% → 60–65%</td></tr>
+              <tr><td><span class="pill cyan">Primary</span></td><td>Time to complete the compliance step</td><td class="num">11.3 → ≤5 min</td></tr>
+              <tr><td><span class="pill violet">Guardrail</span></td><td>Compliance record accuracy: audit pass rate</td><td class="num">≥ current</td></tr>
+              <tr><td><span class="pill violet">Guardrail</span></td><td>Dispatch Board / Route Optimizer task time</td><td class="num">≤ +5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="label">Decision after 1 quarter</div>
+          <div class="rule"><span class="pill green">Scale</span><span>≥60% completion and ≤5 min</span></div>
+          <div class="rule"><span class="pill amber">Iterate</span><span>52–60%</span></div>
+          <div class="rule"><span class="pill red">Kill / pivot</span><span>&lt;52% or a drop in accuracy</span></div>
+          <p class="note">Checkpoint at pilot week 6: if the lift vs control is below +4 pp, start redesigning. The live variant stays unchanged until the final readout.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M4 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 4</span><h2>Roadmap, PRD &amp; prototype</h2></div>
+    <p class="sub">What ships now, what waits, what's cut, and the spec for v1.</p>
+
+    <div class="stack">
+      <div class="g4">
+        <div class="lane" style="--c:var(--cyan)">
+          <h3>Now</h3>
+          <div class="item"><b>B1a</b>One-Click Compliance Checklist v1<span class="m">Major project &middot; 70 Core &middot; 3 pilot accounts</span></div>
+          <div class="item"><b>B6a</b>Compliance-incomplete nudge<span class="m">Quick win &middot; 20 Adjacent &middot; held until after the A/B test</span></div>
+        </div>
+        <div class="lane" style="--c:var(--blue)">
+          <h3>Next</h3>
+          <div class="item"><b>B1</b>Full rollout to all accounts (absorbs B6)<span class="m">Only if the pilot clears ≥60% and ≤5 min</span></div>
+          <div class="item"><b>B1b</b>Smart pre-fill expansion<span class="m">Rules-based, toward the 3.0-min benchmark</span></div>
+        </div>
+        <div class="lane" style="--c:var(--violet)">
+          <h3>Later</h3>
+          <div class="item"><b>B1x</b>AI-assisted pre-fill<span class="m">10% Explore bet</span></div>
+          <div class="item"><b>B6c</b>Route-change alerts</div>
+          <div class="item"><b>B9</b>Compliance audit trail export</div>
+          <div class="item"><b>B10</b>In-app coordinator training</div>
+        </div>
+        <div class="lane cut" style="--c:var(--red)">
+          <h3>Cut</h3>
+          <div class="item"><b>B5</b>Step progress indicator</div>
+          <div class="item"><b>B2</b>Smart daily report auto-fill</div>
+          <div class="item"><b>B3</b>Shift handoff wizard</div>
+          <div class="item"><b>B4</b>Mobile-first coordinator dashboard</div>
+          <div class="item"><b>B7</b>Contextual AI ETA display</div>
+          <div class="item"><b>B8</b>Fleet analytics manager view</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:10px">Now lane mix: 67% Core / 33% Adjacent / 0% Explore by effort. The Explore bet (B1x) is deferred, not dropped, and is decided at the week-4 pilot readout. Cuts protect a 2-engineer team from work off the driver close-out path.</p>
+
+      <div class="g2">
+        <div class="card">
+          <div class="label">PRD &middot; B1a</div>
+          <div class="callout">
+            <div class="k">Vision</div>
+            <p>Every RouteLogic driver closes a delivery's compliance in the app, on one screen, and knows it was saved.</p>
+          </div>
+          <div class="label mt">3 screens</div>
+          <ul class="list">
+            <li><b>Today's deliveries:</b> pending counter (&ldquo;3 of 12 pending&rdquo;)</li>
+            <li><b>Compliance, one screen:</b> cost and invoice pre-filled, one tap per check, one &ldquo;Complete compliance&rdquo; button</li>
+            <li><b>Saved confirmation:</b> &ldquo;Saved to RouteLogic at HH:MM&rdquo;, or &ldquo;Not saved, retry&rdquo;</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="label">Key decisions</div>
+          <ul class="list">
+            <li><b>Pre-fill copies the delivery record and nothing more.</b> No smart or AI pre-fill in v1, to protect the audit pass rate guardrail.</li>
+            <li><b>Save confirmation is a Must, not polish.</b> Uploads fail silently on weak signal; without it, drivers go back to the Google Sheet.</li>
+            <li><b>Out of scope:</b> the mid-route crash, the B6a nudge, rollout beyond the 3 pilot accounts.</li>
+          </ul>
+          <p class="note">Prototype: <code>04-roadmap/prototype.html</code>. Try the &ldquo;Weak signal&rdquo; switch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M5 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 5</span><h2>Experimentation plan</h2></div>
+    <p class="sub">A driver-randomized A/B test of B1a alone, decided one quarter after launch.</p>
+
+    <div class="stack">
+      <div class="g2">
+        <div class="card">
+          <div class="label">Design</div>
+          <div class="g2">
+            <div class="arm"><div class="t">A &middot; Control</div><p class="txt">Today's multi-screen flow</p></div>
+            <div class="arm" style="border-color:var(--line)"><div class="t" style="color:var(--cyan)">B &middot; Variant</div><p class="txt">B1a only: one pre-filled screen, one-tap checks, &ldquo;Saved&rdquo; / &ldquo;Not saved, retry&rdquo;</p></div>
+          </div>
+          <div class="chips">
+            <span class="pill grey">50/50 by driver</span>
+            <span class="pill grey">3 pilot accounts</span>
+            <span class="pill grey">~300 drivers, ~150 per arm</span>
+            <span class="pill grey">α 0.05 &middot; 80% power</span>
+            <span class="pill grey">MDE +5 pp</span>
+            <span class="pill grey">CUPED</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="label">Metrics</div>
+          <ul class="list">
+            <li><b>Primary:</b> % of closed deliveries with compliance completed in the app by end of shift, variant vs control (baseline 48%)</li>
+            <li><b>Guardrail:</b> audit pass rate no more than 2 pp below control</li>
+            <li><b>Guardrail:</b> 0 false &ldquo;Saved&rdquo; confirmations</li>
+            <li><b>Guardrail:</b> Dispatch Board / Route Optimizer task time ≤ +5% vs control</li>
+          </ul>
+          <p class="note">Any guardrail breach pauses the flag.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Decision rule</div>
+        <div class="rule"><span class="pill green">Scale</span><span>Lift ≥ +12 pp vs control (≈60%), 95% CI excludes 0, median step time ≤5 min, every guardrail holds → full rollout (B1)</span></div>
+        <div class="rule"><span class="pill amber">Iterate</span><span>Significant lift between +4 and +12 pp, every guardrail holds</span></div>
+        <div class="rule"><span class="pill red">Kill / pivot</span><span>Lift &lt; +4 pp or not significant, or any guardrail breached</span></div>
+      </div>
+
+      <div class="card">
+        <div class="label">Timeline from launch</div>
+        <div class="tl">
+          <div class="step"><div class="w">Week 1</div><p>CS-lead audit spot-check sets the audit baseline in both arms</p></div>
+          <div class="step"><div class="w">Week 4 &middot; early check</div><p>Instrumentation on ≥98% of deliveries; stop only for a breach, never for a positive result</p></div>
+          <div class="step"><div class="w">Week 6 &middot; checkpoint</div><p>Below +4 pp: start redesign; the live variant stays unchanged</p></div>
+          <div class="step"><div class="w">End of quarter</div><p>Final readout and decision</p></div>
+        </div>
+        <p class="note">Known risks: drivers and dispatchers are shared across arms, so some control drivers will hear about B1a (this makes a significant result conservative). The mid-route crash still loses unsaved answers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M6 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 6</span><h2>GTM launch plan &amp; success dashboard</h2></div>
+    <p class="sub">Reach drivers through the people who direct their work, then prompt them at the moment of the check.</p>
+
+    <div class="stack">
+      <div class="g4">
+        <div class="stat"><div class="v">Tier M</div><div class="d">Targeted launch, existing customers only</div></div>
+        <div class="stat"><div class="v">25</div><div class="d">Existing accounts</div></div>
+        <div class="stat"><div class="v">~500</div><div class="d">Active drivers</div></div>
+        <div class="stat"><div class="v">$0</div><div class="d">Owned channels only; less compliance-gap risk at renewal for 10 named accounts</div></div>
+      </div>
+
+      <div class="g-6040">
+        <div class="card">
+          <div class="label">Success dashboard</div>
+          <table>
+            <thead><tr><th>KPI</th><th>Baseline</th><th>Target</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><td>Check completion rate (completed ÷ started)</td><td class="num">48%</td><td class="num">53% (+5 pp)</td><td class="num">Day 14</td></tr>
+              <tr><td>Deliveries closed in-app with a completed check</td><td class="num">18%</td><td class="num">33% (+15 pp)</td><td class="num">Day 14</td></tr>
+              <tr><td>Check start rate</td><td class="num">≈38%</td><td class="num">≈62%</td><td class="num">Day 14</td></tr>
+              <tr><td>Completion rate, 10 renewal accounts</td><td class="num">per account</td><td class="num">≥53%</td><td class="num">Day 14</td></tr>
+              <tr><td>Drivers who used one-click at least once <span class="pill cyan">Leading</span></td><td class="num">0%</td><td class="num">≥20%</td><td class="num">Day 3</td></tr>
+              <tr><td>Median time to complete a check <span class="pill cyan">Leading</span></td><td class="num">35 s</td><td class="num">≤10 s</td><td class="num">Day 3</td></tr>
+              <tr><td>Delivery close time <span class="pill violet">Guardrail</span></td><td class="num">current</td><td class="num">≤ +5%</td><td class="num">Days 1–14</td></tr>
+              <tr><td>Flagged-check rate <span class="pill violet">Guardrail</span></td><td class="num">48%</td><td class="num">≥50% of baseline</td><td class="num">Days 1–14</td></tr>
+              <tr><td>Feature support tickets <span class="pill violet">Guardrail</span></td><td class="num">0</td><td class="num">&lt;35, ≤10 a day</td><td class="num">Days 1–14</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="label">Audience</div>
+          <ul class="list">
+            <li><b>Primary:</b> fleet drivers, who act</li>
+            <li><b>Secondary:</b> Ops teams (fleet managers, dispatchers, supervisors), who get drivers to act</li>
+            <li><b>Informed:</b> Finance and Audit, at the end of week 4</li>
+          </ul>
+          <div class="label mt">Early warning</div>
+          <div class="rule"><span class="pill amber">Day 3</span><span>First use 10–19%: CSMs nudge the bottom 5 accounts. Under 10%: change the trigger or copy</span></div>
+          <div class="rule"><span class="pill amber">Day 7</span><span>Completion under +1 pp: a usability problem; fix the drop-off step</span></div>
+          <div class="rule"><span class="pill red">Any breach</span><span>Pause decision within 24h; feature flag off</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Launch sequence</div>
+        <div class="tl">
+          <div class="step"><div class="w">Week 1</div><p>Tracking and baselines confirmed; CS/Support enablement</p></div>
+          <div class="step"><div class="w">Week 1 Fri</div><p>Go/no-go. No QA sign-off: launch slips one week</p></div>
+          <div class="step"><div class="w">Week 2 Mon</div><p>Ops email, console banner, &ldquo;Tell your drivers&rdquo;; CSM calls to 10 renewal accounts</p></div>
+          <div class="step"><div class="w">Week 2 Wed</div><p>Feature on; driver prompt after a delivery, never while moving</p></div>
+          <div class="step"><div class="w">Weeks 3–4</div><p>Monitoring on days 3, 7 and 14; week-4 readout</p></div>
+        </div>
+        <p class="note">Open before go/no-go: flagged-check baseline rate, today's median check time, people-days for PMM and Eng, CS lead name and the 10-account list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSIGHTS ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 6</span><h2>Individual insights</h2></div>
+    <p class="sub">Where the work was hardest, the moment my thinking changed, and what I learned.</p>
+
+    <div class="g3">
+      <div class="card in">
+        <div class="label">Friction points</div>
+        <h3>More information kept making me re-evaluate decisions from previous modules.</h3>
+        <ul class="list">
+          <li><b>Persona:</b> settling on drivers (not dispatchers) meant rewriting the problem hook, the hypothesis and the roadmap anchors for a consistent story.</li>
+          <li><b>Experiment:</b> my pilot had no control group, so I added driver-level randomization and held back the B6a nudge so the test measures B1a alone.</li>
+        </ul>
+      </div>
+      <div class="card in">
+        <div class="label">Aha moment</div>
+        <h3>A roadmap item isn't a commitment to ship. It's a bet.</h3>
+        <p class="txt">Writing the decision rule showed me that &ldquo;launch it to 3 accounts and see if completion goes up&rdquo; would prove nothing. Without a randomized control I couldn't separate my feature's impact from seasonality, account mix or the nudge running alongside it.</p>
+        <p class="txt">You decide upfront what result makes you scale, iterate or kill it.</p>
+      </div>
+      <div class="card in">
+        <div class="label">Key learnings</div>
+        <ul class="list">
+          <li><b>Persona precision changes everything downstream.</b> Earlier deliverables are living documents.</li>
+          <li><b>Choose the problem you can measure,</b> and write the trade-off down: interviews pointed at crashes, data quantified compliance.</li>
+          <li><b>Guardrails matter as much as the primary metric.</b> &ldquo;Faster&rdquo; is worthless if audit pass rate drops.</li>
+          <li><b>Sequencing is a product decision.</b> When something ships affects whether you can learn from it.</li>
+        </ul>
+      </div>
+    </div>
+    <footer>Aída Sancho Lopez &middot; Product Management Foundations &middot; Final Project</footer>
+  </div>
+</section>
+
+</main>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var nav=document.querySelector('.nav'),bar=document.querySelector('.progress');
+  slides.forEach(function(s,i){
+    s.id='s'+(i+1);
+    var n=document.createElement('div');n.className='slide-no';n.textContent=(i+1)+' / '+slides.length;s.appendChild(n);
+    var a=document.createElement('a');a.href='#s'+(i+1);a.setAttribute('aria-label','Slide '+(i+1));nav.appendChild(a);
+  });
+  var dots=[].slice.call(nav.children);
+  function cur(){var y=window.scrollY+window.innerHeight*.35,c=0;slides.forEach(function(s,i){if(s.offsetTop<=y)c=i;});return c;}
+  function upd(){var c=cur();dots.forEach(function(d,i){d.classList.toggle('on',i===c);});bar.style.width=((c+1)/slides.length*100)+'%';}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));window.scrollTo({top:slides[i].offsetTop,behavior:'smooth'});}
+  document.addEventListener('keydown',function(e){
+    var c=cur(),s=slides[c],bottom=s.offsetTop+s.offsetHeight;
+    if(['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key)>-1){
+      if(e.key!=='ArrowRight'&&bottom>window.scrollY+window.innerHeight+4)return;
+      e.preventDefault();go(c+1);
+    }else if(['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key)>-1){
+      if(e.key!=='ArrowLeft'&&window.scrollY>s.offsetTop+4)return;
+      e.preventDefault();go(window.scrollY>s.offsetTop+4?c:c-1);
+    }else if(e.key==='Home'){e.preventDefault();go(0);}else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+  });
+})();
+</script>
+</body>
+</html>
