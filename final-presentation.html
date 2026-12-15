@@ -5,113 +5,145 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RouteLogic, Product Management Foundations Final Project</title>
 <style>
-:root{--bg:#07162C;--bg2:#0b1f3d;--fg:#ffffff;--muted:rgba(255,255,255,0.72);--faint:rgba(255,255,255,0.5);--line:rgba(255,255,255,0.10);--card:rgba(255,255,255,0.04);--acc:#22d3ee}
+:root{
+  --bg:#071328;--panel:rgba(22,42,70,.50);--panel2:rgba(255,255,255,.035);
+  --line:rgba(34,211,238,.22);--rule:rgba(255,255,255,.08);
+  --cyan:#22d3ee;--text:#fff;--muted:rgba(255,255,255,.64);--soft:rgba(255,255,255,.86);
+  --amber:#f5b942;--red:#f87171;--green:#34d399;--violet:#a78bfa;--blue:#60a5fa
+}
 *{box-sizing:border-box}
 html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font-family:'Saans',ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:var(--acc)}
-strong{font-weight:700;color:#fff}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
+body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 20% 0%,rgba(34,211,238,.10),transparent 65%),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(167,139,250,.07),transparent 60%);pointer-events:none;z-index:-1}
+a{color:var(--cyan)}
+strong{font-weight:750}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:var(--soft)}
 
-.slide{position:relative;min-height:100vh;scroll-snap-align:start;display:flex;align-items:center;padding:88px 56px 72px;border-bottom:1px solid var(--line);overflow:hidden}
-.slide::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 15% 0%,color-mix(in srgb,var(--col) 13%,transparent) 0%,transparent 65%),radial-gradient(ellipse 50% 40% at 95% 100%,rgba(168,139,250,0.07) 0%,transparent 60%);pointer-events:none}
-.slide::after{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--col),transparent 80%);opacity:.8}
-.inner{position:relative;width:100%;max-width:1180px;margin:0 auto}
-.slide-no{position:absolute;right:32px;bottom:24px;font-size:12px;letter-spacing:.12em;color:var(--faint);font-variant-numeric:tabular-nums}
+/* Slide frame */
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;align-items:center;padding:56px 64px 64px;position:relative}
+.wrap{width:100%;max-width:1200px;margin:0 auto}
+.head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tag{display:inline-block;border:1.5px solid var(--cyan);color:var(--cyan);background:rgba(34,211,238,.06);border-radius:999px;padding:5px 14px;font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.2vw,38px);font-weight:850;line-height:1.1}
+.sub{color:var(--muted);font-size:16.5px;margin:10px 0 24px}
+.slide-no{position:absolute;right:28px;bottom:20px;font-size:12px;color:rgba(255,255,255,.4);letter-spacing:.1em;font-variant-numeric:tabular-nums}
 
-/* Title */
-.s-title{text-align:center;justify-content:center}
-.s-title .title-inner{position:relative;margin:0 auto}
-.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:999px;padding:7px 16px;margin-bottom:32px}
-.s-title h1{font-size:clamp(64px,12vw,148px);font-weight:900;line-height:1;letter-spacing:-0.03em;margin:0 0 24px;background:linear-gradient(135deg,#ffffff 10%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.who{font-size:20px;color:var(--muted);margin:0 0 36px}
-.cta{display:inline-block;background:var(--acc);color:#07162C;text-decoration:none;padding:14px 30px;border-radius:999px;font-weight:800;font-size:15px;transition:transform .15s,box-shadow .15s}
-.cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 35%,transparent)}
+/* Building blocks */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 26px}
+.stack>*+*{margin-top:16px}
+.label{color:var(--cyan);font-size:11.5px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+.label.mt{margin-top:20px}
+.callout{border-left:4px solid var(--cyan);background:linear-gradient(90deg,rgba(34,211,238,.12),rgba(34,211,238,.03));border-radius:10px;padding:14px 20px}
+.callout .k{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.callout p{margin:0;font-size:17.5px;font-weight:650;line-height:1.45}
+p{margin:0}
+.txt{color:var(--soft);font-size:15px}
+.txt+.txt{margin-top:8px}
+.note{color:var(--muted);font-size:13px;margin-top:14px;line-height:1.5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.g-6040{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
 
-/* Headings */
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:var(--col);margin-bottom:12px}
-h1,h2,h3{margin:0;letter-spacing:-0.015em}
-.big{font-size:clamp(36px,5vw,60px);font-weight:850;line-height:1.08;margin-bottom:14px}
-.lede{color:var(--muted);font-size:19px;max-width:760px;margin:0 0 40px}
-
-/* Agenda */
-.agenda{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
-.agenda li{display:flex;flex-direction:column;gap:4px;padding:20px 22px;background:var(--card);border:1px solid color-mix(in srgb,var(--col) 35%,transparent);border-left:4px solid var(--col);border-radius:12px}
-.ag-num{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--col)}
-.ag-name{font-size:19px;font-weight:750}
-
-/* Divider */
-.s-divider .inner{padding-left:4px}
-.div-num{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--col);border:1px solid color-mix(in srgb,var(--col) 45%,transparent);background:color-mix(in srgb,var(--col) 10%,transparent);padding:8px 16px;border-radius:999px;margin-bottom:28px}
-.div-name{font-size:clamp(44px,7vw,88px);font-weight:900;line-height:1.02;letter-spacing:-0.03em;max-width:980px;background:linear-gradient(135deg,#fff 30%,var(--col) 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* Content slides */
-.crumb{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.crumb-num{color:var(--col);padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--col) 12%,transparent);border:1px solid color-mix(in srgb,var(--col) 35%,transparent)}
-.crumb-name{color:var(--faint)}
-.sec-title{font-size:clamp(30px,3.6vw,44px);font-weight:850;line-height:1.1;margin-bottom:28px}
-.content{font-size:16.5px}
-.content.multi{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-.sub{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 30%,transparent);border-radius:14px;padding:24px 26px}
-.sub-title{font-size:13px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--col);margin-bottom:14px}
-.content p{margin:0 0 12px;color:rgba(255,255,255,.9)}
-.content p em,.content li em{color:var(--muted)}
-
-.items{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.items>li{position:relative;padding:14px 18px 14px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.items>li::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--col);opacity:.7}
-.items>li.qa .q{font-size:12.5px;font-weight:750;letter-spacing:.02em;color:var(--col);margin-bottom:6px;line-height:1.4}
-.items>li.qa .a{color:#fff}
-.items .cont{margin:10px 0 0;color:rgba(255,255,255,.85)}
-.sub .items>li{background:rgba(255,255,255,.03)}
-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
-
-/* PRD lead */
-.lead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:14px 18px;margin:0 0 18px;border:1px dashed color-mix(in srgb,var(--col) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--col) 7%,transparent)}
-.lead-title{font-size:15px;font-weight:850;color:var(--col)}
-.lead p{margin:0!important;font-size:14px;color:var(--muted)!important}
 /* Tables */
-.tbl-wrap{overflow-x:auto;border:1px solid color-mix(in srgb,var(--col) 25%,transparent);border-radius:12px;margin:4px 0 20px;background:var(--card)}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{text-align:left;font-size:11.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--col);background:color-mix(in srgb,var(--col) 9%,transparent);padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--col) 30%,transparent);white-space:nowrap}
-td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover td{background:rgba(255,255,255,.025)}
-td:first-child{font-weight:700;white-space:nowrap}
-table.wide{font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;padding:0 12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.k{color:#fff;font-weight:650;white-space:nowrap}
+tr.hot td{background:rgba(248,113,113,.06)}
+tr.hot td.k{font-weight:800}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* Dense slides */
-.dense .content{font-size:15px}
-.dense .items{gap:9px}
-.dense .items>li{padding:11px 16px 11px 18px}
-.dense .sec-title{margin-bottom:20px}
+/* Pills */
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:750;border:1px solid;white-space:nowrap;line-height:1.4}
+.amber{color:var(--amber);border-color:rgba(245,185,66,.55);background:rgba(245,185,66,.08)}
+.red{color:var(--red);border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.08)}
+.green{color:var(--green);border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08)}
+.cyan{color:var(--cyan);border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.08)}
+.violet{color:var(--violet);border-color:rgba(167,139,250,.55);background:rgba(167,139,250,.08)}
+.grey{color:var(--muted);border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+
+/* Stats */
+.stat{background:var(--panel2);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.stat .v{font-size:26px;font-weight:850;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:15px;color:var(--muted);font-weight:650}
+.stat .d{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4}
+
+/* Quotes */
+.quote{border-left:3px solid var(--cyan);background:var(--panel2);border-radius:10px;padding:14px 18px}
+.quote p{font-style:italic;font-size:15px;color:#fff}
+.quote .src{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+
+/* Lists */
+.list{list-style:none;margin:0;padding:0}
+.list li{position:relative;padding:7px 0 7px 18px;color:var(--soft);font-size:14.5px;border-bottom:1px solid var(--rule)}
+.list li:last-child{border-bottom:0}
+.list li::before{content:'';position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.list li b{color:#fff}
+
+/* Lanes */
+.lane{background:var(--panel2);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:14px;padding:16px 18px}
+.lane h3{font-size:12px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin-bottom:10px;display:flex;justify-content:space-between}
+.item{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--soft)}
+.item:last-child{border-bottom:0}
+.item b{color:#fff;margin-right:4px}
+.item .m{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.lane.cut .item{color:var(--muted)}
+.lane.cut .item b{color:rgba(255,255,255,.75);text-decoration:line-through;text-decoration-color:rgba(248,113,113,.6)}
+
+/* Timeline */
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;position:relative;margin-top:4px}
+.tl::before{content:'';position:absolute;left:8px;right:8px;top:7px;height:2px;background:linear-gradient(90deg,var(--cyan),rgba(167,139,250,.7))}
+.step{position:relative;padding:26px 14px 0 0}
+.step::before{content:'';position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
+.step .w{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+.step p{color:var(--soft);font-size:13.5px;margin-top:4px;line-height:1.45}
+
+/* Arms */
+.arm{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:var(--panel2)}
+.arm .t{font-weight:800;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* Decision rows */
+.rule{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--soft)}
+.rule:last-child{border-bottom:0}
+.rule>.pill{justify-self:start}
+
+/* Title slide */
+.s-title{justify-content:center;text-align:center}
+.s-title .wrap{max-width:900px}
+.s-title .tag{margin-bottom:28px}
+.s-title h1{font-size:clamp(60px,10vw,128px);font-weight:900;line-height:1;letter-spacing:-.04em;background:linear-gradient(135deg,#fff 20%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-title .one{font-size:22px;color:var(--soft);margin:22px 0 8px;font-weight:600}
+.s-title .who{color:var(--muted);margin-bottom:34px}
+.cta{display:inline-block;background:var(--cyan);color:#071328;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:800;font-size:15px}
+.agenda{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:44px}
 
 /* Insights */
-.in-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.in-card{background:var(--card);border:1px solid color-mix(in srgb,var(--col) 40%,transparent);border-top:4px solid var(--col);border-radius:14px;padding:24px 26px}
-.in-label{font-size:12px;font-weight:850;letter-spacing:0.14em;text-transform:uppercase;color:var(--col);margin-bottom:12px}
-.in-card p{margin:0;font-size:15px;line-height:1.6}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:40px 0 0;margin-top:48px;border-top:1px solid var(--line)}
+.in h3{font-size:19px;font-weight:800;line-height:1.3;margin-bottom:12px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
 
 /* Nav */
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),#a78bfa);z-index:10;transition:width .2s}
-.nav{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:10}
-.nav a{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:all .2s}
-.nav a.on{background:var(--acc);transform:scale(1.4)}
-.nav a:hover{background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));z-index:10;transition:width .2s}
+.nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:10}
+.nav a{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);transition:all .2s}
+.nav a.on{background:var(--cyan);transform:scale(1.35)}
 
-@media(max-width:900px){
- .slide{padding:64px 22px 56px}
- .in-grid{grid-template-columns:1fr}
- .nav{display:none}
- td:first-child,th{white-space:normal}
+@media(max-width:1000px){
+  .slide{padding:48px 22px 56px}
+  .g2,.g3,.g4,.g5,.g-6040{grid-template-columns:1fr}
+  .tl{grid-auto-flow:row}.tl::before{display:none}
+  .nav{display:none}
+  td.k,th{white-space:normal}
 }
 @media print{
- html{scroll-snap-type:none}
- .nav,.progress{display:none}
- .slide{min-height:auto;page-break-after:always;break-after:page;border:0}
- body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-snap-type:none}.nav,.progress{display:none}
+  .slide{min-height:auto;break-after:page}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -119,146 +151,398 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:40px 0 0;marg
 <div class="progress"></div>
 <nav class="nav" aria-label="Slides"></nav>
 <main>
-<section class="slide s-title" style="--col:#22d3ee">
-<div class="title-inner"><span class="badge">Product Management Foundations &middot; Final Project</span><h1>RouteLogic</h1><p class="who">Aída Sancho Lopez</p><a class="cta" href="https://github.com/asancholopez/Product-Management-Foundations-Aida" target="_blank" rel="noopener">View the repo &rarr;</a></div></section>
-<section class="slide" style="--col:#22d3ee"><div class="inner">
-<div class="eyebrow">The product</div><h2 class="big">From problem to launch</h2><p class="lede">One product carried through every stage of the product development life cycle, one deliverable per module.</p>
-<ol class="agenda"><li style="--col:#34d399"><span class="ag-num">1 &middot; Module 1</span><span class="ag-name">Problem Hook &amp; Value Proposition</span></li><li style="--col:#34d399"><span class="ag-num">1 &middot; Module 3</span><span class="ag-name">Data-Backed Hypothesis</span></li><li style="--col:#22d3ee"><span class="ag-num">2 &middot; Module 2</span><span class="ag-name">Competitive Analysis &amp; Journey Map</span></li><li style="--col:#60a5fa"><span class="ag-num">3 &middot; Module 4</span><span class="ag-name">Roadmap, PRD &amp; Prototype</span></li><li style="--col:#3b82f6"><span class="ag-num">4 &middot; Module 5</span><span class="ag-name">Experimentation Plan</span></li><li style="--col:#818cf8"><span class="ag-num">5 &middot; Module 6</span><span class="ag-name">GTM Launch Plan &amp; Success Dashboard</span></li><li style="--col:#a78bfa"><span class="ag-num">Module 6</span><span class="ag-name">Individual Insights</span></li></ol></div></section>
-<section class="slide s-divider" style="--col:#34d399"><div class="inner">
-<div class="div-num">1 &middot; Module 1</div><h2 class="div-name">Problem Hook &amp; Value Proposition</h2></div></section>
-<section class="slide" style="--col:#34d399"><div class="inner">
-<div class="crumb"><span class="crumb-num">1 &middot; Module 1</span><span class="crumb-name">Problem Hook &amp; Value Proposition</span></div>
-<div class="content"><h2 class="sec-title">Responses</h2><ul class="items"><li class="qa"><div class="q">Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):</div><div class="a">RouteLogic</div></li><li class="qa"><div class="q">Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:</div><div class="a">The company will lose customers to competitors offering streamlined solutions that are easy to adopt and use.</div><p class="cont">The core value of the logistics platform lies in the speedy expedition and coordination of operations. The more complex it becomes to handle, the less value it delivers. This will cause customers considering simplified alternatives to move to competitors.</p></li><li class="qa"><div class="q">Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:</div><div class="a">At end of shift, a driver closing [N] deliveries skips the compliance checks (including cost and invoice fields) because each takes [N] extra screens, then re-enters them in a Google Sheet that finance reconciles by hand.</div><p class="cont">The drivers need to resolve things quickly and move on.</p><p class="cont">Anything that slows them down will push them to find a workaround outside of the platform.</p></li><li class="qa"><div class="q">Problem hook, summarize the business risk and user pain into one urgent sentence.:</div><div class="a">We must stop mid-market fleets from churning to leaner tools by removing the unnecessary steps that slow fleet drivers daily delivery close-out.</div></li><li class="qa"><div class="q">Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:</div><div class="a">For drivers, we will restore fast execution on core tasks (eg. Se , closing deliveries) while keeping enterprise compliance lightweight because operational slowdown is driving daily users off the platform and putting core revenue at risk of churning to leaner tools.</div></li></ul></div></div></section>
-<section class="slide" style="--col:#34d399"><div class="inner">
-<div class="crumb"><span class="crumb-num">1 &middot; Module 1</span><span class="crumb-name">Problem Hook &amp; Value Proposition</span></div>
-<div class="content"><h2 class="sec-title">Cold-read your own hook</h2><ul class="items"><li class="qa"><div class="q">Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:</div><div class="a">Yes, drivers users are getting disengaged. Our largest enterprise account is actively trialing a leaner competitor and calls RouteLogic &quot;an administrative burden that slows their most time-sensitive work. Other customers are also considering alternatives that promise the fast execution of daily tasks that was one of our core values in the past.</div></li><li class="qa"><div class="q">Is the moment of misery a systemic problem or just an edge case?:</div><div class="a">It is a systemic problem all frontline users face, particularly drivers.</div><p class="cont">The brief describes the struggle as affecting the 95% of customers who rely on RouteLogic daily, while the features adding the friction serve only a  few</p></li><li class="qa"><div class="q">Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:</div><div class="a">Yes. The value proposition is focused on restoring one of the core value for our users: fast execution.</div><p class="cont">It is not a generic feature as it does not prescribe any solution yet. It is focused on helping users become more effective and fast in their work on the platform.</p></li></ul></div></div></section>
-<section class="slide s-divider" style="--col:#34d399"><div class="inner">
-<div class="div-num">1 &middot; Module 3</div><h2 class="div-name">Data-Backed Hypothesis</h2></div></section>
-<section class="slide" style="--col:#34d399"><div class="inner">
-<div class="crumb"><span class="crumb-num">1 &middot; Module 3</span><span class="crumb-name">Data-Backed Hypothesis</span></div>
-<div class="content"><h2 class="sec-title">Pre-work · Hypothesis check</h2><ul class="items"><li class="qa"><div class="q">Role , who you are solving for (from M2):</div><div class="a">Frontline fleet users - drivers</div></li><li class="qa"><div class="q">Goal , what this user is ultimately trying to achieve:</div><div class="a">Close out all of today&#39;s deliveries quickly and accurately so I can end my shift. on time.</div></li><li class="qa"><div class="q">Friction / moment of misery , the specific pain blocking their goal:</div><div class="a">At end of shift, a driver closing a large number of deliveries skips the compliance checks (including cost and invoice fields) because each takes 3 extra screens. Instead, he re-enters them in a Google Sheet that finance reconciles by hand.</div></li><li class="qa"><div class="q">Current workaround , the external tool or manual process they rely on (M2):</div><div class="a">The users skip filling in some info that then they  re-enter in a Google Sheet that finance reconciles by hand.</div></li><li class="qa"><div class="q">Problem Hook , your one-sentence framing of the business crisis (M1):</div><div class="a">We must stop mid-market fleets from churning to leaner tools by removing the unnecessary steps that slow frontline operators&#39; daily dispatch work.</div></li><li class="qa"><div class="q">Value Proposition , the outcome your initiative promised to deliver (M1):</div><div class="a">For frontline fleet operators, we will restore fast execution on core coordination tasks (eg. assigning loads, closing deliveries) while keeping enterprise compliance lightweight because operational slowdown is driving daily users off the platform and putting core revenue at risk of churning to leaner tools.</div></li></ul></div></div></section>
-<section class="slide" style="--col:#34d399"><div class="inner">
-<div class="crumb"><span class="crumb-num">1 &middot; Module 3</span><span class="crumb-name">Data-Backed Hypothesis</span></div>
-<div class="content"><h2 class="sec-title">Read your data snapshots</h2><ul class="items"><li class="qa"><div class="q">Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:</div><div class="a">Partially. Among the core features, the Compliance Checklist has the lowest driver adoption (64%), which is exactly where my persona&#39;s friction sits.</div><p class="cont">The other core features drivers need for their job, the Live Dispatch Board and Route Optimizer, have high adoption, and the 3 low-adoption features are secondary.</p><p class="cont">So the way I read this is that problem isn&#39;t too many tools. It&#39;s too many clicks inside one core flow, which matches my M2 moment of misery (3 extra screens per field).</p></li><li class="qa"><div class="q">Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:</div><div class="a">Yes, the main drop-off happens at the Compliance Checks steps, where users go from 71% to 48%.</div><p class="cont">The workaround consists in the users entering compliance details in a Google Sheet that finance reconciles by hand, as they skip filling in some info in the app that is very time consuming.</p><p class="cont">Here is where there is the biggest gap as well: 11.3 minutes with RouteLogic vs 3.0 minutes in best-in-class benchmarks to complete the compliance checks.</p></li><li class="qa"><div class="q">Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:</div><div class="a">Compliance (2.8). It ties directly to the friction the users experience when completing the Compliance Checks.</div><p class="cont">Other indexes for Scheduling and Reporting are below 2, but those are not critical to the core workflow for driver persona for the close-out path.</p><p class="cont">These low scores contribute to a plunge of the NPS over the last two years, from +18 to 0.2</p></li></ul></div></div></section>
-<section class="slide dense" style="--col:#34d399"><div class="inner">
-<div class="crumb"><span class="crumb-num">1 &middot; Module 3</span><span class="crumb-name">Data-Backed Hypothesis</span></div>
-<div class="content"><h2 class="sec-title">Step 3 · Craft your hypothesis</h2><ul class="items"><li class="qa"><div class="q">Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:</div><div class="a">At end of shift, a driver closing a large number of deliveries  skips the compliance checks (including cost and invoice fields) because each takes 3 extra screens. Instead, he re-enters them in a Google Sheet that finance reconciles by hand.</div></li><li class="qa"><div class="q">Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:</div><div class="a">Drop-off for compliance checks goes from 71% to 48%</div></li><li class="qa"><div class="q">Persona , role, goal, and the friction you confirmed in the reconciliation steps:</div><div class="a">Drivers</div></li><li class="qa"><div class="q">Problem you are solving , one sentence describing the specific friction this initiative removes:</div><div class="a">Drivers skip compliance and cost fields when closing deliveries at end of shift because each takes 3 extra screens, which pushes the data into a Google Sheet that finance reconciles by hand.</div></li><li class="qa"><div class="q">Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:</div><div class="a">Drivers logging compliance details in the app in a seamless and quick way. It maps to retention as a faster close-out will result in fewer abandoned records, no sheets workaround, lower finance reconciliation cost, users engaged. All the above will impact in customer retention.</div></li><li class="qa"><div class="q">Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:</div><div class="a">Percentage of closed deliveries with compliance checks completed in the app. Baseline 48% → target ~60–65%</div><p class="cont">Plus time to complete the compliance step: 11.3 → ≤5 min.</p></li><li class="qa"><div class="q">Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:</div><div class="a">Compliance record accuracy: audit pass rate is equal or higher than current rate. We do not have such number in the exercise.</div><p class="cont">Completion time on core dispatch flows (Dispatch Board, Route Optimizer): Dispatch Board / Route Optimizer task time does not increase more than 5%</p></li><li class="qa"><div class="q">Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:</div><div class="a">After 1 quarter: ≥60% completion and ≤5 min → scale; 52–60% → iterate; &lt;52% or a drop in accuracy → kill/pivot.</div><p class="cont">Checkpoint at pilot week 6 (counted from launch). If the lift vs control is below +4 pp (variant at or under ~52%), start redesigning the workflow. The live variant stays unchanged until the final readout, so the test stays valid.</p></li><li class="qa"><div class="q">Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:</div><div class="a">Based on drivers re-entering skipped compliance and cost fields into a Google Sheet at end of shift, and a funnel drop from 71% to 48% at the compliance step (11.3 min vs. a 3.0 min benchmark), we believe that cutting the compliance close-out flow to a single screen for drivers  will raise in-app compliance completion from 48% to 60%+ and median completion time to ≤5 min. We will protect compliance record accuracy and core dispatch-flow speed, and make a go/no-go decision after one quarter (checkpoint at week 6).</div></li></ul></div></div></section>
-<section class="slide s-divider" style="--col:#22d3ee"><div class="inner">
-<div class="div-num">2 &middot; Module 2</div><h2 class="div-name">Competitive Analysis &amp; Journey Map</h2></div></section>
-<section class="slide" style="--col:#22d3ee"><div class="inner">
-<div class="crumb"><span class="crumb-num">2 &middot; Module 2</span><span class="crumb-name">Competitive Analysis &amp; Journey Map</span></div>
-<div class="content"><h2 class="sec-title">Responses</h2><ul class="items"><li class="qa"><div class="q">Role, who are you solving for? (the specific user segment or profile):</div><div class="a">Experienced drivers on long routes using Android phones.</div></li><li class="qa"><div class="q">Goal, what is this user ultimately trying to achieve?:</div><div class="a">Finish every stop quickly and leave a delivery record they don&#39;t have to double-check. Ex: Log in the system the activity with the corresponding info required to complete their job</div></li><li class="qa"><div class="q">Friction, the main barrier (moment of misery) stopping them from succeeding:</div><div class="a">Core actions are slow and unreliable</div></li><li class="qa"><div class="q">External tools, the outside platforms or tools the user is forced to use:</div><div class="a">WhatsApp/SMS messages to the dispatcher, a paper manifest, and phone calls to the office.</div></li><li class="qa"><div class="q">The process, the 3 to 5 manual steps the user takes to get the job done:</div><div class="a">Before the shift, copy the stop list onto a paper manifest in case the app fails.</div><p class="cont">At each stop, skip the three-screen &quot;Mark delivered&quot; flow and text the dispatcher instead.</p><p class="cont">Retake the proof-of-delivery photo up to three times, because uploads fail silently on weak signal.</p><p class="cont">When the app crashes past ~40 stops, call the office and have the remaining stops read aloud (~20 min).</p><p class="cont">Finish the route from paper and messages, outside the app.</p></li><li class="qa"><div class="q">Core frustration, the exact moment the process feels most “broken”:</div><div class="a">The mid-route crash. Around stop 40, the app crashes and the rest of the route disappears. The driver has to stop, phone the office, and spend about 20 minutes rebuilding the route by voice, then finish the day off-app. It hits the most experienced drivers hardest, because they run the longest routes.</div></li><li class="qa"><div class="q">The evidence, a specific quote or behavior from the research that proves this:</div><div class="a">5 of 7 focus-group drivers keep a paper manifest specifically in case the app fails. A dispatcher called the WhatsApp group &quot;the real system.&quot; &quot;Mark delivered&quot; is the top frontline complaint and has directly pushed drivers to text dispatchers instead.</div></li><li class="qa"><div class="q">Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):</div><div class="a">[journey-map.html](journey-map.html)</div></li></ul></div></div></section>
-<section class="slide s-divider" style="--col:#60a5fa"><div class="inner">
-<div class="div-num">3 &middot; Module 4</div><h2 class="div-name">Roadmap, PRD &amp; Prototype</h2></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Your strategic anchors</h2><ul class="items"><li class="qa"><div class="q">Persona (M2), who are you solving for?:</div><div class="a">Drivers</div></li><li class="qa"><div class="q">Primary success metric (M3), your leading indicator:</div><div class="a">Percentage of closed deliveries with compliance checks completed in the app. Baseline 48% → target ~60–65%. Plus time to complete the compliance step: 11.3 → ≤5 min.</div></li><li class="qa"><div class="q">Moment of misery (M2), the specific friction blocking the goal:</div><div class="a">At end of shift, drivers closing many deliveries skip the compliance, cost and invoice fields because each takes 3 extra screens, then re-enter them in a Google Sheet that finance reconciles by hand.</div></li><li class="qa"><div class="q">Guardrail metric (M3), what must not drop or break:</div><div class="a">Compliance record accuracy: audit pass rate is equal or higher than current rate. We do not have such number in the exercise. Completion time on core dispatch flows (Dispatch Board, Route Optimizer): Dispatch Board / Route Optimizer task time does not increase more than 5%.</div></li></ul></div></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Scan the backlog &amp; set a human baseline</h2><ul class="items"><li class="qa"><div class="q">My instinctive highest-impact picks before Claude (2 to 3 feature IDs + why they move my M3 metric):</div><div class="a">My picks:</div></li><li><strong>B1) One-click compliance Checklist.</strong> This will shorten the process and the time that fleet drivers need to complete the compliance checks.</li><li><strong>B4) Core dispatch/compliance/handoff in 2 taps.</strong> This will streamline coordinators workflow, that will result in a cleaner flow for fleet drivers. The easier it is for drivers to complete their job in the app, the higher the adoption will be.</li></ul></div></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Override with your evidence</h2><ul class="items"><li class="qa"><div class="q">Where did you override Claude? (feature + old vs. new score or lane + why):</div><div class="a">I moved B5 (Step Progress Indicator) from Later to Kill, because it doesn&#39;t add to the goal we are trying to accomplish, which is to shorten the time it takes drivers to complete compliance checks. I also moved B6 (Driver Alert Notifications, compliance nudge to all accounts), to keep the balance on the mix line to 70/20/10.</div></li><li class="qa"><div class="q">Did Claude over-value a Sales/Eng request your M2 interviews don&#39;t support?:</div><div class="a">Smart pre-fill has been over valued. It is not mentioned in the evidence, although it looks attractive for an easy-looking solution.</div></li><li class="qa"><div class="q">Did it underweight something your M3 cohort/funnel data strongly supports?:</div><div class="a">No</div></li></ul></div></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Check the roadmap before you ship</h2><ul class="items"><li class="qa"><div class="q">My Now lane: one major project + one quick win, and what each ships:</div><div class="a">One click compliance checklist. B1. Quick win B6a</div></li><li class="qa"><div class="q">My 70 / 20 / 10 check: mix reported in the file matches what I intend to ship:</div><div class="a">My mix is 67 / 33 / 0.</div></li><li class="qa"><div class="q">What I cut, and the &quot;no&quot; I&#39;m protecting the scope from:</div><div class="a">B5, B2, B7, B5, B3, B4</div></li><li class="qa"><div class="q">My Later backlog: explore bets and requests I&#39;m parking, and where each came from:</div><div class="a">Features that will not move my metrics immediately but that will be required for a consistent UX. As in:</div></li></ul></div></div></section>
-<section class="slide dense" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Scoring</h2><div class="tbl-wrap"><table class="wide"><thead><tr><th>ID</th><th>Feature</th><th>Value (1–5)</th><th>Effort (1–5)</th><th>Quadrant</th><th>Bucket</th><th>Lane</th><th>Rationale</th></tr></thead><tbody><tr><td>B1a</td><td>One-Click Compliance Checklist v1 (single screen, pre-filled cost/invoice fields, 3 pilot accounts)</td><td>5</td><td>4</td><td>Major Project</td><td>70 Core</td><td>Now</td><td>Targets the step where M3 shows completion falling 71% → 48% (11.3 vs 3.0 min); the hypothesis itself.</td></tr><tr><td>B6a</td><td>Driver Alert Notifications v1: compliance-incomplete nudge (push deep-link into B1a screen)</td><td>4</td><td>2</td><td>Quick Win</td><td>20 Adjacent</td><td>Now</td><td>Catches deliveries closed without compliance at the moment of close-out, moving completion % directly; held until after the B1a test, then tested on its own before joining the B1 rollout.</td></tr><tr><td>B1</td><td>One-Click Compliance Checklist, full rollout (all accounts) + compliance-incomplete nudge (absorbs B6)</td><td>5</td><td>4</td><td>Major Project</td><td>70 Core</td><td>Next</td><td>Scale only if pilot clears ≥60% completion and ≤5 min with audit pass rate held; adds the B6a nudge only if its own test shows it raises completion.</td></tr><tr><td>B1b</td><td>Smart pre-fill expansion (rules-based: auto-derive remaining compliance fields from route/invoice data)</td><td>4</td><td>4</td><td>Major Project</td><td>70 Core</td><td>Next</td><td>Closes the gap from ~5 min toward the 3.0-min benchmark once v1 proves drivers trust pre-filled values.</td></tr><tr><td>B1x</td><td>AI-assisted pre-fill: time-boxed offline feasibility test on pilot data (Explore split of B1b)</td><td>3</td><td>2</td><td>Fill-In</td><td>10 Explore</td><td>Later</td><td>Unproven bet: could close the gap to the 3.0-min benchmark, but no evidence yet that AI-filled fields pass audit.</td></tr><tr><td>B6c</td><td>Driver Alert Notifications: route-change alerts</td><td>3</td><td>2</td><td>Fill-In</td><td>20 Adjacent</td><td>Later</td><td>Useful to drivers but does not move compliance completion or time.</td></tr><tr><td>B9</td><td>Compliance Audit Trail Export</td><td>3</td><td>2</td><td>Fill-In</td><td>20 Adjacent</td><td>Later</td><td>Supports the audit guardrail, but serves auditors/finance, not the driver close-out metric.</td></tr><tr><td>B10</td><td>In-App Coordinator Training</td><td>2</td><td>2</td><td>Fill-In</td><td>20 Adjacent</td><td>Later</td><td>Wrong persona (coordinators, not drivers); no link to compliance completion.</td></tr><tr><td>B5</td><td>Step Progress Indicator</td><td>3</td><td>1</td><td>Fill-In</td><td>70 Core</td><td>Cut</td><td>B1a collapses the compliance flow to one screen, so a progress bar has nothing left to guide.</td></tr><tr><td>B2</td><td>Smart Daily Report Auto-Fill</td><td>3</td><td>4</td><td>Time Sinker</td><td>10 Explore</td><td>Cut</td><td>Daily report is not the moment of misery; AI-generated records add audit-accuracy risk to the guardrail.</td></tr><tr><td>B3</td><td>Shift Handoff Wizard</td><td>3</td><td>3</td><td>Time Sinker</td><td>70 Core</td><td>Cut</td><td>Saves 6.8 min/day but on handoff, not compliance; would split a 2-engineer team.</td></tr><tr><td>B4</td><td>Mobile-First Coordinator Dashboard</td><td>2</td><td>5</td><td>Time Sinker</td><td>20 Adjacent</td><td>Cut</td><td>Coordinator persona and a full platform rebuild; at Effort 5 it would tie up the 2-engineer team far longer than B1a.</td></tr><tr><td>B7</td><td>Contextual AI ETA Display</td><td>2</td><td>3</td><td>Time Sinker</td><td>10 Explore</td><td>Cut</td><td>11% adoption signals low pull; ETA does not touch compliance completion or time.</td></tr><tr><td>B8</td><td>Fleet Analytics Manager View</td><td>2</td><td>4</td><td>Time Sinker</td><td>20 Adjacent</td><td>Cut</td><td>Exec persona; does nothing for drivers&#39; close-out friction.</td></tr></tbody></table></div></div></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Now</h2><ul class="items"><li><strong>B1a · One-Click Compliance Checklist v1 (Major Project, 70 Core)</strong></li><li class="qa"><div class="q">What ships:</div><div class="a">a single-screen compliance close-out that replaces the current multi-screen flow, with cost and invoice fields pre-filled from the delivery record and editable by the driver; behind a feature flag for a random half of drivers in the 3 pilot accounts (the other half is the control group and keeps today&#39;s flow); completion % and step time are logged for both groups.</div></li><li class="qa"><div class="q">When it is done:</div><div class="a">build is done when B1a is live for the variant drivers in the 3 pilot accounts (pilot day 1); early-check readout at end of pilot week 4 (see Decision timeline) showing completion %, median step time, and a CS-lead audit spot-check of pilot records against the finance Google Sheet.</div></li><li><strong>B6a · Compliance-incomplete nudge (Quick Win, 20 Adjacent)</strong></li><li class="qa"><div class="q">What ships:</div><div class="a">a push alert sent when a driver closes a delivery with compliance incomplete, deep-linking straight into the B1a screen; compliance flags only (route-change alerts stay in B6c).</div></li><li class="qa"><div class="q">When it is done:</div><div class="a">built during Now but held off for all drivers until the B1a final readout, so the test measures B1a alone. After the readout it gets its own test on drivers who have B1a (alert → completed-compliance conversion; Dispatch Board task time ≤ +5%), and joins the B1 rollout only if it raises completion. If B1a slips, B6a is the first thing cut, not the instrumentation.</div></li></ul></div></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Next</h2><ul class="items"><li class="qa"><div class="q">B1 · Compliance Checklist full rollout (absorbs B6):</div><div class="a">extend B1a to all accounts if the pilot clears ≥60% completion and ≤5 min with audit pass rate held, adding the B6a nudge if its own test after the pilot shows it raises completion.</div></li><li class="qa"><div class="q">B1b · Smart pre-fill expansion:</div><div class="a">auto-derive the remaining compliance fields from route and invoice data (rules-based) to push step time toward the 3.0-min benchmark.</div></li></ul></div></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Later</h2><ul class="items"><li><strong>B1x · AI-assisted pre-fill (10% Explore bet)</strong> — Outcome: learn whether AI can pre-fill compliance fields accurately enough to reach the 3.0-min benchmark without lowering the audit pass rate. Request source: pilot learnings (Explore split of B1b), not the original backlog.</li><li><strong>B6c · Route-change alerts</strong> — Outcome: drivers learn about route changes without checking the Dispatch Board. Request source: drivers (original B6 backlog request).</li><li><strong>B9 · Compliance Audit Trail Export</strong> — Outcome: compliance and finance teams produce regulator-ready audit evidence in one click. Request source: customer compliance/finance teams.</li><li><strong>B10 · In-App Coordinator Training</strong> — Outcome: new coordinators reach proficiency without CS hand-holding. Request source: CS / onboarding team.</li></ul></div></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Cut List</h2><div class="tbl-wrap"><table class=""><thead><tr><th>ID</th><th>Feature</th><th>Reason</th></tr></thead><tbody><tr><td>B5</td><td>Step Progress Indicator</td><td>Fill-In, cut by product decision: B1a collapses the compliance flow to a single screen, so a progress indicator guides nothing on the metric path, and touching the dispatch workflow risks the Dispatch Board task-time guardrail.</td></tr><tr><td>B2</td><td>Smart Daily Report Auto-Fill</td><td>Time Sinker: reporting is not the driver&#39;s moment of misery, and AI-written records put the audit-accuracy guardrail at risk with no baseline to detect it.</td></tr><tr><td>B3</td><td>Shift Handoff Wizard</td><td>Time Sinker: real time savings (6.8 min/day) but on handoff, not compliance; building it would split a 2-engineer team away from B1a.</td></tr><tr><td>B4</td><td>Mobile-First Coordinator Dashboard</td><td>Time Sinker: wrong persona (coordinators) and Effort 5, a rebuild that would tie up the 2-engineer team far longer than B1a.</td></tr><tr><td>B7</td><td>Contextual AI ETA Display</td><td>Time Sinker: 11% adoption shows low demand, and ETA has no path to compliance completion or time.</td></tr><tr><td>B8</td><td>Fleet Analytics Manager View</td><td>Time Sinker: exec persona; adds nothing to driver close-out and competes for the same 2 engineers.</td></tr></tbody></table></div></div></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Now lane mix (70 / 20 / 10)</h2><p><strong>Now lane mix: 67% Core / 33% Adjacent / 0% Explore by effort (B1a = 4, B6a = 2); 50 / 50 / 0 by item count.</strong> This is the closest the lane rules allow: Now holds at most two items, so it can cover at most two buckets. The 10% Explore allocation is deferred, not dropped: no Explore item reached Value 4, so the Explore bet (B1x) sits in Later and is decided at the week-4 pilot readout.</p></div></div></section>
-<section class="slide dense" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><div class="lead"><h3 class="lead-title">B1a · One-Click Compliance Checklist v1</h3><p><strong>Author:</strong> Me · <strong>Status:</strong> Draft · <strong>Target:</strong> High-Fidelity Prototype</p></div><h2 class="sec-title">The big picture</h2><p><strong>Vision.</strong> Every RouteLogic driver closes a delivery&#39;s compliance in the app, on one screen, and knows it was saved.</p><p><strong>Press release.</strong></p><p>*RouteLogic drivers close compliance in one screen.* Today a driver closing a delivery at the end of a shift faces 3 extra screens for every compliance field. So they skip the checks (cost and invoice included) and re-enter them later in a Google Sheet that finance reconciles by hand. Only 48% of closed deliveries reach a completed compliance record in the app, and the step takes 11.3 minutes against a 3.0-minute best-in-class benchmark. From this pilot, closing a delivery opens a single compliance screen with cost and invoice already filled in from the delivery record. Every check is one tap, and one button completes it.</p><p>*No more &quot;did it save?&quot;* On weak signal, uploads used to fail silently, which is why drivers kept a paper or spreadsheet backup. Now every submit ends in a clear &quot;Saved&quot; or a clear &quot;Not saved, retry&quot;, and the driver&#39;s answers are never lost. At the end of the shift the driver sees exactly which deliveries still need compliance and clears them before leaving. Finance gets complete records instead of a sheet to reconcile.</p><p><strong>Success metrics.</strong></p><div class="tbl-wrap"><table class=""><thead><tr><th>Type</th><th>Metric</th><th>Baseline → target</th><th>Decision rule (final decision after 1 quarter)</th></tr></thead><tbody><tr><td>Primary</td><td>% of closed deliveries with compliance completed in the app</td><td>48% → 60–65%</td><td>≥60% and ≤5 min: scale (B1) · 52–60%: iterate · &lt;52% or any accuracy drop: kill/pivot</td></tr><tr><td>Primary (time)</td><td>Median compliance step time (screen open → saved)</td><td>11.3 min → ≤5 min</td><td>Same rule as above</td></tr><tr><td>Guardrail</td><td>Compliance record accuracy: audit pass rate</td><td>≥ current rate (baseline not given in the exercise; set it from the pilot week-1 CS-lead spot-check)</td><td>Any drop: pause the flag and review pre-fill</td></tr></tbody></table></div><p><strong>Comparison:</strong> every metric is measured for variant and control drivers in the same 3 accounts over the same period, and results are read as variant vs control.</p><p><strong>Decision timeline.</strong></p><ul class="items"><li><strong>Pilot week 4, early check</strong> (4 weeks of live data). Confirm tracking works: completion %, step time and save failures are logged for every delivery. Confirm guardrails hold: the CS-lead audit spot-check passes, and Dispatch Board / Route Optimizer task time is up by no more than 5%. Stop the pilot early only if a guardrail breaks or completion is still at or below the 48% baseline. Otherwise keep it running: 4 weeks of data is too little for the final call.</li><li><strong>Pilot week 6 checkpoint.</strong> If completion has not moved above 52%, revisit the full design of the workflow and iterate.</li><li><strong>End of quarter (counted from launch), final decision.</strong> Apply the rule in the table above: ≥60% and ≤5 min → scale (B1); 52–60% → iterate; &lt;52% or any accuracy drop → kill/pivot.</li></ul></div></div></section>
-<section class="slide dense" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">The details</h2><p><strong>User stories.</strong></p><p>1. <strong>As a</strong> driver closing a delivery, <strong>I want</strong> the compliance checks to open right there with cost and invoice already filled in, <strong>so that</strong> I finish them in one go instead of 3 extra screens per field.</p><ul class="items"><li>The compliance screen opens on &quot;Close delivery&quot;, with no menu in between.</li><li>Cost and invoice show the delivery record&#39;s values and are editable.</li><li>All checks and fields fit on one scrollable screen; there is no &quot;Next&quot; button.</li><li>Pilot median step time is ≤5 min (baseline 11.3).<p class="cont">2. <strong>As a</strong> driver on weak signal, <strong>I want</strong> to know for certain whether my compliance was saved, <strong>so that</strong> I don&#39;t keep a Google Sheet &quot;just in case&quot;.</p></li><li>&quot;Saved&quot; appears only after the record is stored, with the time it was saved.</li><li>If saving fails, &quot;Not saved&quot; and a &quot;Retry&quot; button appear on the same screen, and every answer stays filled in.</li><li>An unsaved delivery stays in the pending list.<p class="cont">3. <strong>As a</strong> driver at the end of my shift, <strong>I want</strong> to see which of today&#39;s deliveries still need compliance, <strong>so that</strong> I clear them before I leave instead of reconstructing them later.</p></li><li>The list shows today&#39;s deliveries with a counter (&quot;3 of 12 pending&quot;).</li><li>One tap on a pending delivery opens its compliance screen.</li><li>When the counter reaches 0, the list says the shift is complete.<p class="cont"><strong>Screens to build (exactly 3).</strong></p></li></ul><div class="tbl-wrap"><table class=""><thead><tr><th>#</th><th>Screen</th><th>UI elements</th></tr></thead><tbody><tr><td>1</td><td><strong>Entry point: Today&#39;s deliveries</strong></td><td>Header with driver and date · pending counter (&quot;3 of 12 pending&quot;) · delivery rows (ID, address, status chip: *Open*, *Compliance missing*, *Complete*) · &quot;Close delivery&quot; button on open rows · &quot;Complete compliance&quot; button on *Compliance missing* rows · &quot;all done&quot; state when the counter is 0</td></tr><tr><td>2</td><td><strong>Feature core: Compliance (one screen)</strong></td><td>Back (&quot;Later&quot;, leaves the delivery pending) · delivery ID and address · Yes/No toggles for each check · Cost field (pre-filled, labelled *From delivery record* or *Edited*) · Invoice number field (same labels; *Missing from record* when empty) · inline error under any field left unanswered or invalid · step timer · one &quot;Complete compliance&quot; button with a &quot;Saving…&quot; state · &quot;Not saved, retry&quot; banner on failure</td></tr><tr><td>3</td><td><strong>Success: Saved confirmation</strong></td><td>✓ &quot;Saved to RouteLogic at HH:MM&quot; · delivery summary (ID, cost, invoice, checks answered) · step time against the ≤5-min target · remaining counter · &quot;Next pending delivery&quot; button · &quot;Back to today&#39;s list&quot; button</td></tr></tbody></table></div><p><strong>Functional requirements (from Must have).</strong></p><p>1. <strong>FR1. Entry:</strong> the compliance screen opens in 0 extra taps from &quot;Close delivery&quot; (no menus).</p><p>2. <strong>FR2. One screen:</strong> every check plus the cost and invoice fields are completed on a single screen, with 0 navigations to other screens.</p><p>3. <strong>FR3. Pre-fill:</strong> cost and invoice are copied from the delivery record for 100% of deliveries where the value exists. They stay editable. A missing value is left empty and flagged, never estimated.</p><p>4. <strong>FR4. One tap per check:</strong> each check is answered with 1 tap (Yes or No).</p><p>5. <strong>FR5. One action to complete:</strong> a single &quot;Complete compliance&quot; button. A missing or invalid field shows an inline error under that field on the same screen, with 0 new screens.</p><p>6. <strong>FR6. Saved means saved:</strong> &quot;Saved&quot; is shown only after the record is stored. A failure shows &quot;Not saved&quot; plus &quot;Retry&quot;, keeps every answer, and allows 0 false &quot;Saved&quot; confirmations. The button is disabled while saving, so a double tap creates one record.</p><p>7. <strong>FR7. Instrumentation:</strong> every delivery in both groups (variant and control) logs `compliance_completed_in_app` (true/false) and `compliance_step_seconds`, plus which group the driver is in. Step time adds up the time across every visit to the compliance screen, from first open to the confirmed save, so it doesn&#39;t restart after &quot;Later&quot; or a failed save. It also logs `save_failures` (count).</p><p>8. <strong>FR8. Flag and randomization:</strong> within the 3 pilot accounts, each driver is randomly assigned 50/50 to variant (feature on) or control (today&#39;s flow). Assignment is fixed for the whole pilot. Outside the 3 pilot accounts the feature is off.</p><p><strong>Smart behaviors.</strong></p><div class="tbl-wrap"><table class=""><thead><tr><th>Situation (if…)</th><th>Outcome (then…)</th></tr></thead><tbody><tr><td>The driver taps &quot;Close delivery&quot;</td><td>The compliance screen opens with cost and invoice pre-filled and the step timer started</td></tr><tr><td>A value is missing from the delivery record</td><td>The field is empty and labelled *Missing from record*; the driver must type it in. Nothing is guessed</td></tr><tr><td>The driver changes a pre-filled value</td><td>The label switches from *From delivery record* to *Edited* (for audit review)</td></tr><tr><td>The driver taps Complete with a check unanswered, cost ≤0 or invoice empty</td><td>An inline error appears under that field; the screen doesn&#39;t change and nothing is saved</td></tr><tr><td>The save succeeds</td><td>Screen 3 shows &quot;Saved to RouteLogic at HH:MM&quot;, and the pending counter drops by 1</td></tr><tr><td>The save fails (no signal)</td><td>A &quot;Not saved&quot; banner and &quot;Retry&quot; appear; answers stay on screen and the delivery stays pending. &quot;Saved&quot; is never shown</td></tr><tr><td>The driver taps &quot;Later&quot;</td><td>The delivery stays *Compliance missing* in the list; partial answers are kept for this session, and the step timer pauses (it doesn&#39;t reset)</td></tr><tr><td>The last pending delivery is saved</td><td>The list shows &quot;All 12 deliveries complete, you&#39;re done&quot;</td></tr><tr><td>Compliance is saved for a closed delivery</td><td>*(Should 4)* Its &quot;Compliance missing&quot; badge on the Dispatch Board clears, with no added load time or steps. Off during the A/B test (dispatchers see both groups); switched on after the final readout.</td></tr></tbody></table></div><p><strong>Technical constraints (what not to build).</strong></p><ul class="items"><li>No external APIs or network calls; the save and its failure are simulated, with a &quot;weak signal&quot; switch.</li><li>No login and no user accounts; one hard-coded driver and their 12 deliveries for today.</li><li>In-memory state only: one state object, the plain-JS equivalent of `useState`. No backend, database or `localStorage`.</li><li>One self-contained HTML file with inline CSS and JS and no libraries.</li></ul></div></div></section>
-<section class="slide dense" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">The logistics</h2><p><strong>Features out (from Won&#39;t have).</strong></p><ul class="items"><li>Smart or AI pre-fill of the other compliance fields (B1b / B1x).</li><li>Approving several deliveries at once.</li><li>The compliance-incomplete push nudge (B6a is held until after the A/B test).</li><li>Step progress indicator (B5, cut).</li><li>Any other change to Dispatch Board or Route Optimizer besides the badge (which stays off during the A/B test).</li><li>Finance export or audit trail (B9).</li><li>Admins editing which checks make up compliance.</li><li>Fixing the mid-route crash from M2.</li><li>Rollout beyond the 3 pilot accounts.<p class="cont"><strong>Edge cases.</strong></p></li><li class="qa"><div class="q">Weak or no signal at submit:</div><div class="a">&quot;Not saved&quot;, Retry, answers kept, delivery stays pending (FR6).</div></li><li class="qa"><div class="q">Double tap on Complete:</div><div class="a">the button is disabled during &quot;Saving…&quot;, so only one record is created.</div></li><li class="qa"><div class="q">Value missing from the delivery record:</div><div class="a">the field is empty and labelled; the driver must type it in.</div></li><li class="qa"><div class="q">Implausible edit (cost ≤0 or not a number):</div><div class="a">inline error, no save.</div></li><li class="qa"><div class="q">Driver leaves mid-screen (&quot;Later&quot;):</div><div class="a">the delivery stays pending and the answers are kept for the session; the B6a nudge is out of scope here.</div></li><li class="qa"><div class="q">App crash before saving:</div><div class="a">unsaved answers are lost (the mid-route crash is out of scope). The delivery stays pending, so it&#39;s never silently counted as complete.</div></li><li class="qa"><div class="q">Safety and hallucination guard:</div><div class="a">pre-fill only *copies* values that exist in the delivery record. It never infers, estimates or generates a value, and an untouched pre-filled value is labelled as such for audit. &quot;Saved&quot; is only ever shown after a confirmed write.</div><p class="cont"><strong>Decision log.</strong></p><p class="cont">1. <strong>Pre-fill copies the delivery record and nothing more; no smart or AI pre-fill in v1.</strong> This keeps the build small enough for 2 engineers and protects the audit pass rate guardrail. Deriving values is B1b/B1x, and only once the pilot shows drivers trust pre-filled values.</p><p class="cont">2. <strong>Save confirmation is a Must, not polish.</strong> M2 showed uploads fail silently on weak signal. Without a reliable &quot;Saved / Not saved&quot;, a failed submit looks like success, the in-app completion % undercounts, and drivers go back to the Google Sheet as a backup. That&#39;s the workaround this feature exists to remove.</p><p class="cont"><strong>Evals.</strong></p></li></ul><div class="tbl-wrap"><table class=""><thead><tr><th>#</th><th>Type</th><th>Target</th><th>How it&#39;s checked</th></tr></thead><tbody><tr><td>1</td><td>Accuracy (safety trigger)</td><td>0 false &quot;Saved&quot; confirmations: 100% of &quot;Saved&quot; messages match a stored record</td><td>Prototype: submit 10 times with weak signal on and off; pilot: compare save logs with records daily. Any mismatch pauses the flag</td></tr><tr><td>2</td><td>Time-on-task</td><td>Median compliance step ≤5 min in the pilot (baseline 11.3); in prototype tests, a driver completes one delivery unaided without asking for help</td><td>`compliance_step_seconds`; prototype step timer</td></tr><tr><td>3</td><td>Pre-fill accuracy (guardrail)</td><td>Audit pass rate ≥ current; pre-filled values that fail the CS-lead spot-check stay ≤2% *(proposed threshold, no baseline in the exercise)*</td><td>Week-4 CS-lead spot-check of pilot records against the finance Google Sheet</td></tr></tbody></table></div></div></div></section>
-<section class="slide" style="--col:#60a5fa"><div class="inner">
-<div class="crumb"><span class="crumb-num">3 &middot; Module 4</span><span class="crumb-name">Roadmap, PRD &amp; Prototype</span></div>
-<div class="content"><h2 class="sec-title">Wireframes / prototype</h2><p><strong>Prototype:</strong> [`04-roadmap/prototype.html`](prototype.html) (a single self-contained file; open it in any browser).</p><p>It shows a driver closing a delivery, completing compliance on one screen with cost and invoice pre-filled, and getting a definite &quot;Saved&quot; or a &quot;Not saved, retry&quot; (use the &quot;Weak signal&quot; switch).</p></div></div></section>
-<section class="slide s-divider" style="--col:#3b82f6"><div class="inner">
-<div class="div-num">4 &middot; Module 5</div><h2 class="div-name">Experimentation Plan</h2></div></section>
-<section class="slide" style="--col:#3b82f6"><div class="inner">
-<div class="crumb"><span class="crumb-num">4 &middot; Module 5</span><span class="crumb-name">Experimentation Plan</span></div>
-<div class="content"><h2 class="sec-title">Overview</h2><p>A driver-randomized A/B test of One-Click Compliance Checklist v1 (B1a) in the 3 pilot accounts, run for one quarter from launch. It tests whether replacing the multi-screen compliance close-out with one pre-filled screen that confirms every save gets drivers to complete compliance in the app instead of re-entering it in the finance Google Sheet. B1a is tested alone: the B6a nudge and the Dispatch Board badge stay off in both arms until after the final readout.</p></div></div></section>
-<section class="slide" style="--col:#3b82f6"><div class="inner">
-<div class="crumb"><span class="crumb-num">4 &middot; Module 5</span><span class="crumb-name">Experimentation Plan</span></div>
-<div class="content"><h2 class="sec-title">What you&#39;re testing</h2><div class="tbl-wrap"><table class=""><thead><tr><th>Element</th><th>Detail</th></tr></thead><tbody><tr><td>Hypothesis under test</td><td>We believe that replacing the multi-screen compliance close-out with a single pre-filled screen that confirms every save (B1a) will lead drivers on long, high-volume routes to complete compliance in the app instead of skipping it and re-entering it in the finance Google Sheet. We&#39;ll know it worked when in-app compliance completion by end of shift rises by at least 5 pp vs a randomized control (baseline 48%), without lowering the audit pass rate by more than 2 pp. Final decision one quarter after launch.</td></tr><tr><td>Experiment design (A/B, etc.)</td><td>A/B, 50/50, randomized by driver within the 3 pilot accounts (assumed ~300 drivers, ~150 per arm); assignment fixed for the whole quarter. <strong>A (control):</strong> today&#39;s multi-screen flow. <strong>B (variant):</strong> B1a only: single compliance screen, cost and invoice pre-filled, one-tap checks, one-action save with &quot;Saved&quot; / &quot;Not saved, retry&quot; (PRD screens 1–3, FR1–FR6). Two-sided α = 0.05, 80% power, MDE +5 pp.</td></tr><tr><td>Primary metric</td><td>% of closed deliveries with compliance completed in the app by the end of the same shift, variant vs control. Baseline 48%.</td></tr><tr><td>Guardrail metric</td><td>1) Audit pass rate on a fixed random audit sample of closed deliveries per arm: variant no more than 2 pp below control. 2) 0 false &quot;Saved&quot; confirmations (save logs vs stored records, checked daily). 3) Dispatch Board / Route Optimizer task time no more than +5% vs control. Any breach pauses the flag.</td></tr><tr><td>Decision rule (ship / kill / pivot)</td><td>Evaluated one quarter after launch, driver-level analysis. <strong>Scale</strong> to full rollout (B1) if the lift is ≥ +12 pp vs control (≈60%) with the 95% CI excluding 0, variant median step time is ≤ 5 min, and every guardrail holds. <strong>Iterate</strong> if the lift is significant and between +4 and +12 pp, with every guardrail holding. <strong>Kill / pivot</strong> if the lift is &lt; +4 pp or not significant, or any guardrail is breached.</td></tr></tbody></table></div></div></div></section>
-<section class="slide dense" style="--col:#3b82f6"><div class="inner">
-<div class="crumb"><span class="crumb-num">4 &middot; Module 5</span><span class="crumb-name">Experimentation Plan</span></div>
-<div class="content"><h2 class="sec-title">Details</h2><p><strong>Timeline (counted from launch = pilot day 1).</strong></p><ul class="items"><li class="qa"><div class="q">Pilot week 1:</div><div class="a">CS-lead audit spot-check sets the audit baseline in both arms.</div></li><li class="qa"><div class="q">Pilot week 4, early check:</div><div class="a">confirm instrumentation (group and events present on ≥98% of deliveries) and guardrails. Stop early only for a guardrail breach or broken instrumentation, never for a positive result.</div></li><li class="qa"><div class="q">Pilot week 6, checkpoint:</div><div class="a">if the lift vs control is below +4 pp (variant at or under ~52%), start redesign work. The live variant stays unchanged until the final readout, so the test stays valid.</div></li><li class="qa"><div class="q">End of quarter:</div><div class="a">final readout and decision.</div><p class="cont"><strong>Sample and power.</strong></p></li><li>Randomization and analysis unit: the driver. Assumption: ~300 drivers across the 3 accounts (~150 per arm); the exercise gives no driver count.</li><li>With 150 drivers per arm, and driver-level completion rates varying by 15–20 points, the test detects about +5 to +6.5 pp. Using each driver&#39;s pre-launch completion rate as a covariate (CUPED) brings this to +5 pp or lower.</li><li>The 1,569 deliveries per arm that independent deliveries would need are reached within the first days; drivers, not deliveries, limit this test.</li><li>If the pilot accounts have fewer drivers, the MDE rises to about +8–10 pp. In that case, add pilot accounts rather than run a test that can&#39;t detect the effect.<p class="cont"><strong>Secondary metrics.</strong></p></li><li>Median compliance step time, from first open to confirmed save, including return visits (baseline 11.3 min, target ≤5 min). Part of the Scale rule.</li><li>% of closed deliveries that also appear in the finance Google Sheet (from finance).</li><li>Deliveries closed in the app per driver per day, to check the denominator doesn&#39;t shift.</li><li>Segment: drivers with the longest routes or most deliveries per shift (the M2 persona).</li><li>Early warning for rushed submits: % of submits with every pre-filled value untouched, completed in under 20 seconds (proposed threshold).<p class="cont"><strong>Held constant in both arms.</strong> Same build (only the B1a flag differs); same 3 accounts and weeks; same compliance rules; same delivery records; no B6a nudge and no Dispatch Board badge; Route Optimizer and Dispatch Board unchanged; &quot;Close delivery&quot; flow unchanged; no extra training; finance Google Sheet still available; mid-route crash unchanged; the same instrumentation in both arms.</p><p class="cont"><strong>Known risks.</strong></p></li><li>Drivers and dispatchers are shared across arms (the drivers&#39; WhatsApp group, the same dispatchers), so some control drivers will hear about B1a. This shrinks the measured difference, so a significant result is conservative.</li><li>The mid-route crash still loses unsaved answers for long-route drivers, the persona most likely to benefit.</li></ul></div></div></section>
-<section class="slide s-divider" style="--col:#818cf8"><div class="inner">
-<div class="div-num">5 &middot; Module 6</div><h2 class="div-name">GTM Launch Plan &amp; Success Dashboard</h2></div></section>
-<section class="slide" style="--col:#818cf8"><div class="inner">
-<div class="crumb"><span class="crumb-num">5 &middot; Module 6</span><span class="crumb-name">GTM Launch Plan &amp; Success Dashboard</span></div>
-<div class="content"><h2 class="sec-title">Go-to-market summary</h2><p><strong>RouteLogic (B2B) · One-click compliance checks for fleet drivers.</strong> An engagement launch to fix check drop-off, so drivers start and complete compliance checks in the app.</p><ul class="items"><li class="qa"><div class="q">Launch size:</div><div class="a">Tier M, Targeted. 25 existing accounts, about 500 active drivers. No direct revenue; the value is less compliance-gap risk at renewal for 10 named accounts. Earned activity is deferred to a Tier S proof-point push after 30 days of results.</div></li><li class="qa"><div class="q">Audience:</div><div class="a">fleet drivers (primary, they act). Ops teams: fleet managers, dispatchers and supervisors (secondary, they get drivers to act). Finance and Audit are informed only, at the end of week 4.</div></li><li class="qa"><div class="q">Channels:</div><div class="a">all owned, in this order:</div><p class="cont">1. CS/Support enablement (week 1)</p><p class="cont">2. Ops email, web console banner and &quot;Tell your drivers&quot; message, plus CSM 1:1 calls to the 10 renewal accounts (week 2 Mon)</p><p class="cont">3. Driver in-app prompt on the check screen after a delivery, never while the vehicle is moving (week 2 Wed)</p></li><li class="qa"><div class="q">Strategy:</div><div class="a">reach drivers through the people who direct their work, then prompt them at the moment of the check. Hold the launch to before/after metrics with pre-agreed actions and a feature-flag pause.</div></li></ul></div></div></section>
-<section class="slide" style="--col:#818cf8"><div class="inner">
-<div class="crumb"><span class="crumb-num">5 &middot; Module 6</span><span class="crumb-name">GTM Launch Plan &amp; Success Dashboard</span></div>
-<div class="content"><h2 class="sec-title">Success dashboard</h2><div class="tbl-wrap"><table class=""><thead><tr><th>KPI</th><th>Baseline</th><th>Target</th><th>Measurement window</th></tr></thead><tbody><tr><td>Check completion rate (completed ÷ started)</td><td>48%</td><td>53% (+5 pp)</td><td>Day 14 after launch</td></tr><tr><td>Deliveries closed in-app with a completed check</td><td>18%</td><td>33% (+15 pp)</td><td>Day 14 after launch</td></tr><tr><td>Check start rate (share of deliveries with a check started)</td><td>≈38%</td><td>≈62%</td><td>Day 14 after launch</td></tr><tr><td>Completion rate, 10 renewal accounts</td><td>per account</td><td>≥53%</td><td>Day 14 after launch</td></tr><tr><td>Drivers who used one-click at least once (leading)</td><td>0%</td><td>≥20%</td><td>Day 3</td></tr><tr><td>Median time to complete a check (leading)</td><td>35 s</td><td>≤10 s</td><td>Day 3</td></tr><tr><td>Guardrail: delivery close time</td><td>current</td><td>rises no more than 5%</td><td>Days 1–14</td></tr><tr><td>Guardrail: flagged-check rate</td><td>48%</td><td>stays ≥50% of baseline</td><td>Days 1–14</td></tr><tr><td>Guardrail: feature support tickets</td><td>0</td><td>&lt;35 in total, ≤10 a day</td><td>Days 1–14</td></tr></tbody></table></div><hr></div></div></section>
-<section class="slide" style="--col:#818cf8"><div class="inner">
-<div class="crumb"><span class="crumb-num">5 &middot; Module 6</span><span class="crumb-name">GTM Launch Plan &amp; Success Dashboard</span></div>
-<div class="content multi"><div class="sub"><h3 class="sub-title">Goal</h3><p>Engagement. More drivers start and complete compliance checks in the app.</p></div><div class="sub"><h3 class="sub-title">Audience</h3><ul class="items"><li class="qa"><div class="q">Primary:</div><div class="a">fleet drivers at 25 existing accounts (500 active drivers) who complete deliveries in the app.</div></li><li class="qa"><div class="q">Secondary:</div><div class="a">Ops teams (fleet managers, dispatchers, supervisors) at those accounts, who tell drivers to use one-click checks and follow up on incomplete ones.</div></li><li class="qa"><div class="q">Informed only:</div><div class="a">Finance and Audit, who get a note with the day-14 results at the end of week 4.</div></li></ul></div></div></div></section>
-<section class="slide" style="--col:#818cf8"><div class="inner">
-<div class="crumb"><span class="crumb-num">5 &middot; Module 6</span><span class="crumb-name">GTM Launch Plan &amp; Success Dashboard</span></div>
-<div class="content"><h2 class="sec-title">Launch tier</h2><p>Tier M, Targeted. Existing customers only. No direct revenue.</p><p>Expected value: less compliance-gap risk at renewal for 10 named accounts, chosen as those renewing within 6 months that either have check drop-off above 60% or have raised a compliance gap (list owned by [CS lead]). Success for these accounts: completion rate at or above 53% by day 14, which becomes a talking point for the CSM at renewal.</p></div></div></section>
-<section class="slide" style="--col:#818cf8"><div class="inner">
-<div class="crumb"><span class="crumb-num">5 &middot; Module 6</span><span class="crumb-name">GTM Launch Plan &amp; Success Dashboard</span></div>
-<div class="content multi"><div class="sub"><h3 class="sub-title">Owners</h3><p>Each activity has one owner.</p><ul class="items"><li class="qa"><div class="q">Mary (PM):</div><div class="a">the plan, go/no-go, in-app trigger spec and copy, CS/Support enablement session, metric review, pause decision (within 24h), week-4 readout.</div></li><li class="qa"><div class="q">John (Eng):</div><div class="a">build, feature flag, rollback, tracking, data pulls on days 3, 7 and 14.</div></li><li class="qa"><div class="q">Victoria (PMM):</div><div class="a">Ops email, web console banner, &quot;Tell your drivers&quot; message, help article and FAQ, Finance/Audit note.</div></li><li class="qa"><div class="q">[CS lead]:</div><div class="a">the 10-account list and the CSM 1:1 outreach.</div></li></ul></div><div class="sub"><h3 class="sub-title">Budget</h3><p>$0 in cash, owned channels only. Time: about [X] days each from Victoria and John, plus CSM time for 10 accounts.</p></div></div></div></section>
-<section class="slide" style="--col:#818cf8"><div class="inner">
-<div class="crumb"><span class="crumb-num">5 &middot; Module 6</span><span class="crumb-name">GTM Launch Plan &amp; Success Dashboard</span></div>
-<div class="content"><h2 class="sec-title">Timeline</h2><div class="tbl-wrap"><table class=""><thead><tr><th>When</th><th>What</th><th>Owner</th></tr></thead><tbody><tr><td>Week 1 Wed</td><td>Tracking confirmed. Baselines recorded: 48% completion and 18% closed with a check (last 30 days, 25 accounts), plus flagged-check rate and median check time</td><td>John</td></tr><tr><td>Week 1 Thu</td><td>CS/Support enablement session, help article and FAQ shared</td><td>Mary, Victoria</td></tr><tr><td>Week 1 Fri</td><td>Go/no-go. If QA isn&#39;t signed off, the whole launch slips one week</td><td>Mary</td></tr><tr><td>Week 2 Mon</td><td>Ops email, web console banner and &quot;Tell your drivers&quot; message sent. CSMs call the Ops lead at each of the 10 accounts</td><td>Victoria, [CS lead]</td></tr><tr><td>Week 2 Wed</td><td>Feature on and driver prompt live. The prompt shows only on the check screen after a delivery, never while the vehicle is moving</td><td>John</td></tr><tr><td>Weeks 3–4</td><td>Monitoring: day 3, 7 and 14 checks</td><td>Mary, John</td></tr><tr><td>Week 4 Fri</td><td>Readout (before/after comparison, no control group), post-launch decision, Finance/Audit note</td><td>Mary, Victoria</td></tr></tbody></table></div></div></div></section>
-<section class="slide" style="--col:#818cf8"><div class="inner">
-<div class="crumb"><span class="crumb-num">5 &middot; Module 6</span><span class="crumb-name">GTM Launch Plan &amp; Success Dashboard</span></div>
-<div class="content"><h2 class="sec-title">Early warning and actions</h2><ul class="items"><li class="qa"><div class="q">First use by day 3:</div><div class="a"></div></li><li>10–19%: CSMs nudge the Ops leads at the bottom 5 accounts.</li><li>Under 10%: change the in-app trigger or copy, and CS escalates to all Ops leads.</li><li class="qa"><div class="q">Completion under +1 pp versus baseline by day 7:</div><div class="a">it&#39;s a usability problem, not awareness. Find the step where drivers drop off in the check and fix it.</div></li><li class="qa"><div class="q">Any guardrail breach:</div><div class="a">Mary decides within 24h whether to pause, and John switches off the feature flag.</div></li><li>Flagged-check breach: the rate falls below 50% of its own baseline for 2 days in a row (a sign of rubber-stamping).</li><li>Support breach: more than 10 feature tickets in any single day.</li></ul></div></div></section>
-<section class="slide" style="--col:#818cf8"><div class="inner">
-<div class="crumb"><span class="crumb-num">5 &middot; Module 6</span><span class="crumb-name">GTM Launch Plan &amp; Success Dashboard</span></div>
-<div class="content"><h2 class="sec-title">Open values to fill before go/no-go</h2><ul class="items"><li>Flagged-check baseline rate: [X]%</li><li>Today&#39;s median check time: [X] s</li><li>People-days for Victoria and John: [X]</li><li>[CS lead] name and the 10-account list</li></ul></div></div></section>
-<section class="slide" style="--col:#a78bfa"><div class="inner">
-<div class="eyebrow">Module 6</div><h2 class="big">Individual Insights</h2><p class="lede">Where the work was hardest, the moment my thinking changed, and what I learned.</p>
-<div class="in-grid"><div class="in-card" style="--col:#22d3ee"><div class="in-label">Friction points</div><p>The moments where I had more information and that made me re-evaluate and change decisions made in previous modules.<br><br>This happened a few times: when I settled on drivers (not dispatchers) as the persona, I had to go back and rewrite the problem hook, the hypothesis and the roadmap anchors so that I had a consistent story. <br><br>Later, when I designed the experiment in Module 5, I realized my pilot had no control group, so I had to add driver-level randomization to the roadmap and PRD, and hold back the B6a nudge so the test would measure B1a alone.</p></div><div class="in-card" style="--col:#a78bfa"><div class="in-label">Aha moment</div><p>The moment I saw the importance of the context and additional data points to evaluate, re-evaluate and make better informed decisions<br><br>Designing the experiment. Up to Module 5 I thought of the pilot as &quot;launch it to 3 accounts and see if completion goes up.&quot; Writing the decision rule made me see that this would prove nothing: without a randomized control I couldn&#39;t tell my feature&#39;s impact from seasonality, account mix or the nudge running alongside it. That changed how I see the job. A roadmap item isn&#39;t a commitment to ship. It&#39;s a bet, and you need to decide upfront what result makes you scale, iterate or kill it.</p></div><div class="in-card" style="--col:#fbbf24"><div class="in-label">Key learnings</div><p>1. Persona precision changes everything downstream. Switching from dispatchers to drivers changed the moment of misery, the metric and which backlog items survived. This means I had to treat earlier deliverables as living documents rather than finished work: every time a decision changed, I traced it back through each module and kept the numbers, persona and timeline consistent, even when that meant undoing choices I had been confident about before.<br>2. Choose the problem you can measure, and be honest about the trade-off. My interviews pointed at mid-route crashes, but I chose compliance because the data quantified it (48% completion, 11.3 vs 3.0 min). I learned to write that choice down instead of hiding it.<br>3. Guardrails matter as much as the primary metric. &quot;Faster&quot; is worthless if the audit pass rate drops or the driver doesn&#39;t know the save worked.<br>4. Sequencing is a product decision. Moving B6a in and out of Now taught me that when something ships affects whether you can learn from it.</p></div></div>
-<footer>Aída Sancho Lopez &middot; Product Management Foundations &middot; Final Project</footer></div></section>
+
+<!-- ============ TITLE ============ -->
+<section class="slide s-title">
+  <div class="wrap">
+    <span class="tag">Product Management Foundations &middot; Final Project</span>
+    <h1>RouteLogic</h1>
+    <p class="one">One-click compliance checks for fleet drivers</p>
+    <p class="who">Aída Sancho Lopez</p>
+    <a class="cta" href="https://github.com/asancholopez/Product-Management-Foundations-Aida" target="_blank" rel="noopener">View the repo &rarr;</a>
+    <div class="agenda">
+      <span class="pill grey">M1 &middot; Problem &amp; value</span>
+      <span class="pill grey">M2 &middot; Journey</span>
+      <span class="pill grey">M3 &middot; Hypothesis</span>
+      <span class="pill grey">M4 &middot; Roadmap &amp; PRD</span>
+      <span class="pill grey">M5 &middot; Experiment</span>
+      <span class="pill grey">M6 &middot; Launch</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M1 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 1</span><h2>Problem hook &amp; value proposition</h2></div>
+    <p class="sub">Why RouteLogic must act now, and the value it promises drivers.</p>
+
+    <div class="stack">
+      <div class="callout">
+        <div class="k">Problem hook</div>
+        <p>We must stop mid-market fleets from churning to leaner tools by removing the unnecessary steps that slow fleet drivers' daily delivery close-out.</p>
+      </div>
+
+      <div class="g3">
+        <div class="card">
+          <div class="label">Strategic crisis</div>
+          <p class="txt">If nothing changes for 12 months, the company will lose customers to competitors offering streamlined solutions that are easy to adopt and use.</p>
+          <p class="txt">The more complex the platform becomes to handle, the less value it delivers.</p>
+        </div>
+        <div class="card">
+          <div class="label">Moment of misery</div>
+          <p class="txt">At end of shift, drivers closing many deliveries skip the compliance, cost and invoice fields because each takes <strong>3 extra screens</strong>, then re-enter them in a <strong>Google Sheet</strong> that finance reconciles by hand.</p>
+        </div>
+        <div class="card">
+          <div class="label">Value proposition</div>
+          <p class="txt">For drivers, we will restore fast execution on core tasks (e.g. closing deliveries) while keeping enterprise compliance lightweight, because operational slowdown is driving daily users off the platform and putting core revenue at risk.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Why it can't wait</div>
+        <div class="g-6040">
+          <div class="quote">
+            <p>&ldquo;An administrative burden that slows their most time-sensitive work.&rdquo;</p>
+            <div class="src">Largest enterprise account &middot; actively trialing a leaner competitor</div>
+          </div>
+          <div class="stat">
+            <div class="v">95%</div>
+            <div class="d">of customers rely on RouteLogic daily, while the features adding the friction serve only a few. A systemic problem for frontline users, not an edge case.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M2 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 2</span><h2>Competitive analysis &amp; journey map</h2></div>
+    <p class="sub">Who the driver is, where their day breaks today, and what the research says.</p>
+
+    <div class="stack">
+      <div class="card">
+        <div class="label">Persona</div>
+        <div class="callout">
+          <div class="k">Experienced drivers on long routes</div>
+          <p>Using Android phones. Goal: finish every stop quickly and leave a delivery record they don't have to double-check.</p>
+        </div>
+
+        <div class="label mt">Where the day breaks today</div>
+        <table>
+          <thead><tr><th>Stage</th><th>What happens</th><th>Status</th><th>Pain</th></tr></thead>
+          <tbody>
+            <tr><td class="k">1. Before shift</td><td>Copies the stop list onto a paper manifest in case the app fails</td><td><span class="pill amber">Workaround</span></td><td>Paper backup</td></tr>
+            <tr><td class="k">2. At each stop</td><td>Skips the three-screen &ldquo;Mark delivered&rdquo; flow and texts the dispatcher instead</td><td><span class="pill amber">Workaround</span></td><td>3-screen flow</td></tr>
+            <tr><td class="k">3. Proof of delivery</td><td>Retakes the photo up to three times; uploads fail silently on weak signal</td><td><span class="pill amber">Workaround</span></td><td>Silent upload failures</td></tr>
+            <tr class="hot"><td class="k">4. Around stop 40</td><td>The app crashes and the rest of the route disappears; ~20 min on the phone rebuilding it by voice</td><td><span class="pill red">Broken</span></td><td>Mid-route crash</td></tr>
+            <tr><td class="k">5. End of route</td><td>Finishes the day from paper and messages, outside the app</td><td><span class="pill grey">Off-app</span></td><td>WhatsApp, SMS, calls</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Stage 4 is the core frustration. It hits the most experienced drivers hardest, because they run the longest routes. Full map: <code>02-discovery/journey-map.html</code></p>
+      </div>
+
+      <div class="card">
+        <div class="label">Research evidence</div>
+        <div class="g3">
+          <div class="quote"><p>5 of 7 focus-group drivers keep a paper manifest specifically in case the app fails.</p><div class="src">Focus group</div></div>
+          <div class="quote"><p>&ldquo;The real system.&rdquo;</p><div class="src">A dispatcher, on the drivers' WhatsApp group</div></div>
+          <div class="quote"><p>&ldquo;Mark delivered&rdquo; is the top frontline complaint and has pushed drivers to text dispatchers instead.</p><div class="src">Frontline feedback</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M3 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 3</span><h2>Data-backed hypothesis</h2></div>
+    <p class="sub">The problem isn't too many tools. It's too many clicks inside one core flow.</p>
+
+    <div class="stack">
+      <div class="g5">
+        <div class="stat"><div class="v">71% → 48%</div><div class="d">Funnel drop at the compliance step</div></div>
+        <div class="stat"><div class="v">11.3 <small>vs 3.0 min</small></div><div class="d">Compliance step vs best-in-class benchmark</div></div>
+        <div class="stat"><div class="v">64%</div><div class="d">Compliance Checklist adoption, lowest of the core features</div></div>
+        <div class="stat"><div class="v">2.8</div><div class="d">Compliance CSAT</div></div>
+        <div class="stat"><div class="v">+18 → 0.2</div><div class="d">NPS over the last two years</div></div>
+      </div>
+
+      <div class="callout">
+        <div class="k">Hypothesis</div>
+        <p>We believe that cutting the compliance close-out flow to a single screen for drivers will raise in-app compliance completion from 48% to 60%+ and median completion time to ≤5 min, while protecting compliance record accuracy and core dispatch-flow speed.</p>
+      </div>
+
+      <div class="g-6040">
+        <div class="card">
+          <div class="label">Success metrics</div>
+          <table>
+            <thead><tr><th>Type</th><th>Metric</th><th>Baseline → target</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill cyan">Primary</span></td><td>Closed deliveries with compliance completed in the app</td><td class="num">48% → 60–65%</td></tr>
+              <tr><td><span class="pill cyan">Primary</span></td><td>Time to complete the compliance step</td><td class="num">11.3 → ≤5 min</td></tr>
+              <tr><td><span class="pill violet">Guardrail</span></td><td>Compliance record accuracy: audit pass rate</td><td class="num">≥ current</td></tr>
+              <tr><td><span class="pill violet">Guardrail</span></td><td>Dispatch Board / Route Optimizer task time</td><td class="num">≤ +5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="label">Decision after 1 quarter</div>
+          <div class="rule"><span class="pill green">Scale</span><span>≥60% completion and ≤5 min</span></div>
+          <div class="rule"><span class="pill amber">Iterate</span><span>52–60%</span></div>
+          <div class="rule"><span class="pill red">Kill / pivot</span><span>&lt;52% or a drop in accuracy</span></div>
+          <p class="note">Checkpoint at pilot week 6: if the lift vs control is below +4 pp, start redesigning. The live variant stays unchanged until the final readout.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M4 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 4</span><h2>Roadmap, PRD &amp; prototype</h2></div>
+    <p class="sub">What ships now, what waits, what's cut, and the spec for v1.</p>
+
+    <div class="stack">
+      <div class="g4">
+        <div class="lane" style="--c:var(--cyan)">
+          <h3>Now</h3>
+          <div class="item"><b>B1a</b>One-Click Compliance Checklist v1<span class="m">Major project &middot; 70 Core &middot; 3 pilot accounts</span></div>
+          <div class="item"><b>B6a</b>Compliance-incomplete nudge<span class="m">Quick win &middot; 20 Adjacent &middot; held until after the A/B test</span></div>
+        </div>
+        <div class="lane" style="--c:var(--blue)">
+          <h3>Next</h3>
+          <div class="item"><b>B1</b>Full rollout to all accounts (absorbs B6)<span class="m">Only if the pilot clears ≥60% and ≤5 min</span></div>
+          <div class="item"><b>B1b</b>Smart pre-fill expansion<span class="m">Rules-based, toward the 3.0-min benchmark</span></div>
+        </div>
+        <div class="lane" style="--c:var(--violet)">
+          <h3>Later</h3>
+          <div class="item"><b>B1x</b>AI-assisted pre-fill<span class="m">10% Explore bet</span></div>
+          <div class="item"><b>B6c</b>Route-change alerts</div>
+          <div class="item"><b>B9</b>Compliance audit trail export</div>
+          <div class="item"><b>B10</b>In-app coordinator training</div>
+        </div>
+        <div class="lane cut" style="--c:var(--red)">
+          <h3>Cut</h3>
+          <div class="item"><b>B5</b>Step progress indicator</div>
+          <div class="item"><b>B2</b>Smart daily report auto-fill</div>
+          <div class="item"><b>B3</b>Shift handoff wizard</div>
+          <div class="item"><b>B4</b>Mobile-first coordinator dashboard</div>
+          <div class="item"><b>B7</b>Contextual AI ETA display</div>
+          <div class="item"><b>B8</b>Fleet analytics manager view</div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:10px">Now lane mix: 67% Core / 33% Adjacent / 0% Explore by effort. The Explore bet (B1x) is deferred, not dropped, and is decided at the week-4 pilot readout. Cuts protect a 2-engineer team from work off the driver close-out path.</p>
+
+      <div class="g2">
+        <div class="card">
+          <div class="label">PRD &middot; B1a</div>
+          <div class="callout">
+            <div class="k">Vision</div>
+            <p>Every RouteLogic driver closes a delivery's compliance in the app, on one screen, and knows it was saved.</p>
+          </div>
+          <div class="label mt">3 screens</div>
+          <ul class="list">
+            <li><b>Today's deliveries:</b> pending counter (&ldquo;3 of 12 pending&rdquo;)</li>
+            <li><b>Compliance, one screen:</b> cost and invoice pre-filled, one tap per check, one &ldquo;Complete compliance&rdquo; button</li>
+            <li><b>Saved confirmation:</b> &ldquo;Saved to RouteLogic at HH:MM&rdquo;, or &ldquo;Not saved, retry&rdquo;</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="label">Key decisions</div>
+          <ul class="list">
+            <li><b>Pre-fill copies the delivery record and nothing more.</b> No smart or AI pre-fill in v1, to protect the audit pass rate guardrail.</li>
+            <li><b>Save confirmation is a Must, not polish.</b> Uploads fail silently on weak signal; without it, drivers go back to the Google Sheet.</li>
+            <li><b>Out of scope:</b> the mid-route crash, the B6a nudge, rollout beyond the 3 pilot accounts.</li>
+          </ul>
+          <p class="note">Prototype: <code>04-roadmap/prototype.html</code>. Try the &ldquo;Weak signal&rdquo; switch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M5 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 5</span><h2>Experimentation plan</h2></div>
+    <p class="sub">A driver-randomized A/B test of B1a alone, decided one quarter after launch.</p>
+
+    <div class="stack">
+      <div class="g2">
+        <div class="card">
+          <div class="label">Design</div>
+          <div class="g2">
+            <div class="arm"><div class="t">A &middot; Control</div><p class="txt">Today's multi-screen flow</p></div>
+            <div class="arm" style="border-color:var(--line)"><div class="t" style="color:var(--cyan)">B &middot; Variant</div><p class="txt">B1a only: one pre-filled screen, one-tap checks, &ldquo;Saved&rdquo; / &ldquo;Not saved, retry&rdquo;</p></div>
+          </div>
+          <div class="chips">
+            <span class="pill grey">50/50 by driver</span>
+            <span class="pill grey">3 pilot accounts</span>
+            <span class="pill grey">~300 drivers, ~150 per arm</span>
+            <span class="pill grey">α 0.05 &middot; 80% power</span>
+            <span class="pill grey">MDE +5 pp</span>
+            <span class="pill grey">CUPED</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="label">Metrics</div>
+          <ul class="list">
+            <li><b>Primary:</b> % of closed deliveries with compliance completed in the app by end of shift, variant vs control (baseline 48%)</li>
+            <li><b>Guardrail:</b> audit pass rate no more than 2 pp below control</li>
+            <li><b>Guardrail:</b> 0 false &ldquo;Saved&rdquo; confirmations</li>
+            <li><b>Guardrail:</b> Dispatch Board / Route Optimizer task time ≤ +5% vs control</li>
+          </ul>
+          <p class="note">Any guardrail breach pauses the flag.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Decision rule</div>
+        <div class="rule"><span class="pill green">Scale</span><span>Lift ≥ +12 pp vs control (≈60%), 95% CI excludes 0, median step time ≤5 min, every guardrail holds → full rollout (B1)</span></div>
+        <div class="rule"><span class="pill amber">Iterate</span><span>Significant lift between +4 and +12 pp, every guardrail holds</span></div>
+        <div class="rule"><span class="pill red">Kill / pivot</span><span>Lift &lt; +4 pp or not significant, or any guardrail breached</span></div>
+      </div>
+
+      <div class="card">
+        <div class="label">Timeline from launch</div>
+        <div class="tl">
+          <div class="step"><div class="w">Week 1</div><p>CS-lead audit spot-check sets the audit baseline in both arms</p></div>
+          <div class="step"><div class="w">Week 4 &middot; early check</div><p>Instrumentation on ≥98% of deliveries; stop only for a breach, never for a positive result</p></div>
+          <div class="step"><div class="w">Week 6 &middot; checkpoint</div><p>Below +4 pp: start redesign; the live variant stays unchanged</p></div>
+          <div class="step"><div class="w">End of quarter</div><p>Final readout and decision</p></div>
+        </div>
+        <p class="note">Known risks: drivers and dispatchers are shared across arms, so some control drivers will hear about B1a (this makes a significant result conservative). The mid-route crash still loses unsaved answers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ M6 ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 6</span><h2>GTM launch plan &amp; success dashboard</h2></div>
+    <p class="sub">Reach drivers through the people who direct their work, then prompt them at the moment of the check.</p>
+
+    <div class="stack">
+      <div class="g4">
+        <div class="stat"><div class="v">Tier M</div><div class="d">Targeted launch, existing customers only</div></div>
+        <div class="stat"><div class="v">25</div><div class="d">Existing accounts</div></div>
+        <div class="stat"><div class="v">~500</div><div class="d">Active drivers</div></div>
+        <div class="stat"><div class="v">$0</div><div class="d">Owned channels only; less compliance-gap risk at renewal for 10 named accounts</div></div>
+      </div>
+
+      <div class="g-6040">
+        <div class="card">
+          <div class="label">Success dashboard</div>
+          <table>
+            <thead><tr><th>KPI</th><th>Baseline</th><th>Target</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><td>Check completion rate (completed ÷ started)</td><td class="num">48%</td><td class="num">53% (+5 pp)</td><td class="num">Day 14</td></tr>
+              <tr><td>Deliveries closed in-app with a completed check</td><td class="num">18%</td><td class="num">33% (+15 pp)</td><td class="num">Day 14</td></tr>
+              <tr><td>Check start rate</td><td class="num">≈38%</td><td class="num">≈62%</td><td class="num">Day 14</td></tr>
+              <tr><td>Completion rate, 10 renewal accounts</td><td class="num">per account</td><td class="num">≥53%</td><td class="num">Day 14</td></tr>
+              <tr><td>Drivers who used one-click at least once <span class="pill cyan">Leading</span></td><td class="num">0%</td><td class="num">≥20%</td><td class="num">Day 3</td></tr>
+              <tr><td>Median time to complete a check <span class="pill cyan">Leading</span></td><td class="num">35 s</td><td class="num">≤10 s</td><td class="num">Day 3</td></tr>
+              <tr><td>Delivery close time <span class="pill violet">Guardrail</span></td><td class="num">current</td><td class="num">≤ +5%</td><td class="num">Days 1–14</td></tr>
+              <tr><td>Flagged-check rate <span class="pill violet">Guardrail</span></td><td class="num">48%</td><td class="num">≥50% of baseline</td><td class="num">Days 1–14</td></tr>
+              <tr><td>Feature support tickets <span class="pill violet">Guardrail</span></td><td class="num">0</td><td class="num">&lt;35, ≤10 a day</td><td class="num">Days 1–14</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="label">Audience</div>
+          <ul class="list">
+            <li><b>Primary:</b> fleet drivers, who act</li>
+            <li><b>Secondary:</b> Ops teams (fleet managers, dispatchers, supervisors), who get drivers to act</li>
+            <li><b>Informed:</b> Finance and Audit, at the end of week 4</li>
+          </ul>
+          <div class="label mt">Early warning</div>
+          <div class="rule"><span class="pill amber">Day 3</span><span>First use 10–19%: CSMs nudge the bottom 5 accounts. Under 10%: change the trigger or copy</span></div>
+          <div class="rule"><span class="pill amber">Day 7</span><span>Completion under +1 pp: a usability problem; fix the drop-off step</span></div>
+          <div class="rule"><span class="pill red">Any breach</span><span>Pause decision within 24h; feature flag off</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Launch sequence</div>
+        <div class="tl">
+          <div class="step"><div class="w">Week 1</div><p>Tracking and baselines confirmed; CS/Support enablement</p></div>
+          <div class="step"><div class="w">Week 1 Fri</div><p>Go/no-go. No QA sign-off: launch slips one week</p></div>
+          <div class="step"><div class="w">Week 2 Mon</div><p>Ops email, console banner, &ldquo;Tell your drivers&rdquo;; CSM calls to 10 renewal accounts</p></div>
+          <div class="step"><div class="w">Week 2 Wed</div><p>Feature on; driver prompt after a delivery, never while moving</p></div>
+          <div class="step"><div class="w">Weeks 3–4</div><p>Monitoring on days 3, 7 and 14; week-4 readout</p></div>
+        </div>
+        <p class="note">Open before go/no-go: flagged-check baseline rate, today's median check time, people-days for PMM and Eng, CS lead name and the 10-account list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSIGHTS ============ -->
+<section class="slide">
+  <div class="wrap">
+    <div class="head"><span class="tag">Module 6</span><h2>Individual insights</h2></div>
+    <p class="sub">Where the work was hardest, the moment my thinking changed, and what I learned.</p>
+
+    <div class="g3">
+      <div class="card in">
+        <div class="label">Friction points</div>
+        <h3>More information kept making me re-evaluate decisions from previous modules.</h3>
+        <ul class="list">
+          <li><b>Persona:</b> settling on drivers (not dispatchers) meant rewriting the problem hook, the hypothesis and the roadmap anchors for a consistent story.</li>
+          <li><b>Experiment:</b> my pilot had no control group, so I added driver-level randomization and held back the B6a nudge so the test measures B1a alone.</li>
+        </ul>
+      </div>
+      <div class="card in">
+        <div class="label">Aha moment</div>
+        <h3>A roadmap item isn't a commitment to ship. It's a bet.</h3>
+        <p class="txt">Writing the decision rule showed me that &ldquo;launch it to 3 accounts and see if completion goes up&rdquo; would prove nothing. Without a randomized control I couldn't separate my feature's impact from seasonality, account mix or the nudge running alongside it.</p>
+        <p class="txt">You decide upfront what result makes you scale, iterate or kill it.</p>
+      </div>
+      <div class="card in">
+        <div class="label">Key learnings</div>
+        <ul class="list">
+          <li><b>Persona precision changes everything downstream.</b> Earlier deliverables are living documents.</li>
+          <li><b>Choose the problem you can measure,</b> and write the trade-off down: interviews pointed at crashes, data quantified compliance.</li>
+          <li><b>Guardrails matter as much as the primary metric.</b> &ldquo;Faster&rdquo; is worthless if audit pass rate drops.</li>
+          <li><b>Sequencing is a product decision.</b> When something ships affects whether you can learn from it.</li>
+        </ul>
+      </div>
+    </div>
+    <footer>Aída Sancho Lopez &middot; Product Management Foundations &middot; Final Project</footer>
+  </div>
+</section>
+
 </main>
 <script>
 (function(){
- var slides=[].slice.call(document.querySelectorAll('.slide'));
- var nav=document.querySelector('.nav'),bar=document.querySelector('.progress');
- slides.forEach(function(s,i){
-  s.id='s'+(i+1);
-  var n=document.createElement('div');n.className='slide-no';n.textContent=(i+1)+' / '+slides.length;s.appendChild(n);
-  var a=document.createElement('a');a.href='#s'+(i+1);a.setAttribute('aria-label',(i+1)+'');nav.appendChild(a);
- });
- var dots=[].slice.call(nav.children);
- function cur(){var y=window.scrollY+window.innerHeight*0.35,c=0;slides.forEach(function(s,i){if(s.offsetTop<=y)c=i;});return c;}
- function upd(){var c=cur();dots.forEach(function(d,i){d.classList.toggle('on',i===c);});bar.style.width=((c+1)/slides.length*100)+'%';}
- window.addEventListener('scroll',upd,{passive:true});upd();
- function go(i){i=Math.max(0,Math.min(slides.length-1,i));window.scrollTo({top:slides[i].offsetTop,behavior:'smooth'});}
- document.addEventListener('keydown',function(e){
-  if(e.target.closest&&e.target.closest('input,textarea'))return;
-  var c=cur(),s=slides[c],bottom=s.offsetTop+s.offsetHeight;
-  if(['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key)>-1){
-   if(e.key!=='ArrowRight'&&bottom>window.scrollY+window.innerHeight+4)return; /* let tall slides scroll */
-   e.preventDefault();go(c+1);
-  }else if(['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key)>-1){
-   if(e.key!=='ArrowLeft'&&window.scrollY>s.offsetTop+4)return;
-   e.preventDefault();go(window.scrollY>s.offsetTop+4?c:c-1);
-  }else if(e.key==='Home'){e.preventDefault();go(0);}else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
- });
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var nav=document.querySelector('.nav'),bar=document.querySelector('.progress');
+  slides.forEach(function(s,i){
+    s.id='s'+(i+1);
+    var n=document.createElement('div');n.className='slide-no';n.textContent=(i+1)+' / '+slides.length;s.appendChild(n);
+    var a=document.createElement('a');a.href='#s'+(i+1);a.setAttribute('aria-label','Slide '+(i+1));nav.appendChild(a);
+  });
+  var dots=[].slice.call(nav.children);
+  function cur(){var y=window.scrollY+window.innerHeight*.35,c=0;slides.forEach(function(s,i){if(s.offsetTop<=y)c=i;});return c;}
+  function upd(){var c=cur();dots.forEach(function(d,i){d.classList.toggle('on',i===c);});bar.style.width=((c+1)/slides.length*100)+'%';}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));window.scrollTo({top:slides[i].offsetTop,behavior:'smooth'});}
+  document.addEventListener('keydown',function(e){
+    var c=cur(),s=slides[c],bottom=s.offsetTop+s.offsetHeight;
+    if(['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key)>-1){
+      if(e.key!=='ArrowRight'&&bottom>window.scrollY+window.innerHeight+4)return;
+      e.preventDefault();go(c+1);
+    }else if(['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key)>-1){
+      if(e.key!=='ArrowLeft'&&window.scrollY>s.offsetTop+4)return;
+      e.preventDefault();go(window.scrollY>s.offsetTop+4?c:c-1);
+    }else if(e.key==='Home'){e.preventDefault();go(0);}else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+  });
 })();
 </script>
 </body>
